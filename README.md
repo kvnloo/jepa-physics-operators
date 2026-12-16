@@ -4,7 +4,7 @@
 
 ### Exact Counterexamples, Compositional Limits, and Hardware Boundaries
 
-**Kevin Rajan** · Zer0  
+**Kevin Rajan** (Zer0, Ortalos) · **Harsha Vankayalapati** (AgentWeb) · **John Knowles** (Ortalos)  
 Research preprint · December 16, 2026
 
 [Manuscript](paper/paper.tex) · [Claim–evidence map](docs/claim-evidence-map.md) · [Receipts](receipts/manifest.json) · [Citation](CITATION.cff) · [MIT license](LICENSE)
@@ -74,7 +74,7 @@ The [economics figure](assets/fig5_falsifications_economics.pdf) separates warm 
 
 ```bibtex
 @unpublished{rajan2026jepa,
-  author = {Rajan, Kevin},
+  author = {Rajan, Kevin and Vankayalapati, Harsha and Knowles, John},
   title  = {Mathematical Operators for {JEPA} World Models:
             Exact Counterexamples, Compositional Limits, and Hardware Boundaries},
   year   = {2026},

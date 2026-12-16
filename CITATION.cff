@@ -7,7 +7,13 @@ license: MIT
 authors:
   - family-names: Rajan
     given-names: Kevin
-    affiliation: Zer0
+    affiliation: "Zer0, Ortalos"
+  - family-names: Vankayalapati
+    given-names: Harsha
+    affiliation: AgentWeb
+  - family-names: Knowles
+    given-names: John
+    affiliation: Ortalos
 keywords:
   - world models
   - joint-embedding predictive architectures
@@ -20,7 +26,13 @@ preferred-citation:
   authors:
     - family-names: Rajan
       given-names: Kevin
-      affiliation: Zer0
+      affiliation: "Zer0, Ortalos"
+    - family-names: Vankayalapati
+      given-names: Harsha
+      affiliation: AgentWeb
+    - family-names: Knowles
+      given-names: John
+      affiliation: Ortalos
   year: 2026
   month: 12
   notes: "Research preprint, Zer0, December 16, 2026."
