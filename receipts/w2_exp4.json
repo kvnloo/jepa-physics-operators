@@ -1,0 +1,255 @@
+{
+ "schema": "jepa-ops-receipt/v1",
+ "study": "w2_exp4",
+ "title": "Experiment 4: causal-spectral belief and Mori-Zwanzig memory",
+ "hardware": "TPU v6e-4",
+ "region_class": null,
+ "verdict": "PASS",
+ "cost_group": "Experiments 3-4",
+ "scrub": "paths, buckets, project ids, run/VM names, billing SKU ids, job ids, IPs and emails redacted; zones mapped to region classes",
+ "sources": {
+  "exp4_results.json": {
+   "experiment": "Exp4_CausalSpectral_FES_Belief_MoriZwanzig",
+   "generated_utc": "2026-12-16T02:26:44.154436+00:00",
+   "backend": "tpu",
+   "devices": [
+    "TPU_0(process=0,(0,0,0,0))",
+    "TPU_1(process=0,(1,0,0,0))",
+    "TPU_2(process=0,(0,1,0,0))",
+    "TPU_3(process=0,(1,1,0,0))"
+   ],
+   "smoke": false,
+   "wall_s": 99.13,
+   "train_test_disjoint": {
+    "n_train_mazes": 256,
+    "n_test_mazes": 64,
+    "layout_hash_overlap": 0
+   },
+   "tpu_kernel_timing": {
+    "crossed_intervention_shape": [
+     256,
+     2,
+     2,
+     4,
+     256
+    ],
+    "ci_compile_s": 4.8038,
+    "ci_steady_ms": 0.819,
+    "cca_4096x256_compile_s": 4.8633,
+    "cca_4096x256_steady_ms": 3.77
+   },
+   "thin_qr_cca_audit": {
+    "D_ma_sval_max_err_fp32_vs_fp64": 8.233863350026738e-06,
+    "G_ma_sval_max_err_fp32_vs_fp64": 2.6912629764452856e-06,
+    "D_ma_rss_fp32": 5068.18798828125,
+    "D_ma_rss_fp64": 5068.188212045816,
+    "G_ma_rss_fp32": 1327.307373046875,
+    "G_ma_rss_fp64": 1327.307280203564,
+    "negative_losses": 0,
+    "identified_nuisance_rank": 78
+   },
+   "mori_zwanzig_memory_kernel": {
+    "lags_k0_to_k19_const_wind": {
+     "joint_lag_weights": [
+      0.085793,
+      0.060792,
+      0.056429,
+      0.02864,
+      0.054753,
+      0.062326,
+      0.068289,
+      0.038424,
+      0.025972,
+      0.035692,
+      0.044571,
+      0.03205,
+      0.061549,
+      0.051825,
+      0.02794,
+      0.034446,
+      0.055934,
+      0.055588,
+      0.04567,
+      0.057053
+     ],
+     "marginal_memory_corr": [
+      0.258961,
+      0.261859,
+      0.252919,
+      0.213847,
+      0.221799,
+      0.240324,
+      0.239424,
+      0.21866,
+      0.231958,
+      0.224752,
+      0.200426,
+      0.199545,
+      0.210055,
+      0.226588,
+      0.211838,
+      0.233242,
+      0.202493,
+      0.232491,
+      0.237066,
+      0.23874
+     ]
+    },
+    "lags_k0_to_k19_fast_switch_wind": {
+     "joint_lag_weights": [
+      0.232707,
+      0.102528,
+      0.045716,
+      0.039681,
+      0.017593,
+      0.041208,
+      0.017124,
+      0.049989,
+      0.035612,
+      0.050447,
+      0.032552,
+      0.004344,
+      0.025911,
+      0.045737,
+      0.021359,
+      0.038109,
+      0.021425,
+      0.018033,
+      0.021648,
+      0.01616
+     ],
+     "marginal_memory_corr": [
+      0.240927,
+      0.114944,
+      0.080167,
+      0.044335,
+      0.024431,
+      0.023527,
+      0.017902,
+      0.033466,
+      0.013205,
+      0.028173,
+      0.029575,
+      0.015857,
+      0.024768,
+      0.046406,
+      0.024159,
+      0.03776,
+      0.045921,
+      0.037625,
+      0.035588,
+      0.029537
+     ]
+    }
+   },
+   "representation_audit_unseen": {
+    "Vanilla_FES": {
+     "arm": "Vanilla_FES",
+     "nuisance_sensitivity": 0.150235,
+     "static_wall_gating_retention": 0.966309,
+     "full_unseen_wall_acc": 0.943745,
+     "pose_decode_acc": 1.0
+    },
+    "Untargeted_SIGReg_JEPA": {
+     "arm": "Untargeted_SIGReg_JEPA",
+     "nuisance_sensitivity": 0.202763,
+     "static_wall_gating_retention": 0.967285,
+     "full_unseen_wall_acc": 0.94864,
+     "pose_decode_acc": 1.0
+    },
+    "CausalSpectral_FES_Belief": {
+     "arm": "CausalSpectral_FES_Belief",
+     "nuisance_sensitivity": 0.0,
+     "static_wall_gating_retention": 0.995117,
+     "full_unseen_wall_acc": 0.995901,
+     "pose_decode_acc": 1.0
+    },
+    "ShuffledIntervention_Sham": {
+     "arm": "ShuffledIntervention_Sham",
+     "nuisance_sensitivity": 0.158226,
+     "static_wall_gating_retention": 0.750977,
+     "full_unseen_wall_acc": 0.83355,
+     "pose_decode_acc": 1.0
+    }
+   },
+   "hidden_wind_planning_unseen": {
+    "Vanilla_FES": {
+     "arm": "Vanilla_FES",
+     "episodes": 256,
+     "success_rate": 0.164062,
+     "crash_rate": 0.121094,
+     "timeout_rate": 0.714844,
+     "late_wind_belief_acc": null,
+     "pos_decode_acc": 1.0,
+     "unseen_wall_acc": 0.8616
+    },
+    "Untargeted_SIGReg_JEPA": {
+     "arm": "Untargeted_SIGReg_JEPA",
+     "episodes": 256,
+     "success_rate": 0.273438,
+     "crash_rate": 0.121094,
+     "timeout_rate": 0.605469,
+     "late_wind_belief_acc": null,
+     "pos_decode_acc": 1.0,
+     "unseen_wall_acc": 0.8947
+    },
+    "CausalSpectral_FES_Belief": {
+     "arm": "CausalSpectral_FES_Belief",
+     "episodes": 256,
+     "success_rate": 0.742188,
+     "crash_rate": 0.121094,
+     "timeout_rate": 0.136719,
+     "late_wind_belief_acc": 0.9039,
+     "pos_decode_acc": 1.0,
+     "unseen_wall_acc": 0.9946
+    },
+    "ShuffledIntervention_Sham": {
+     "arm": "ShuffledIntervention_Sham",
+     "episodes": 256,
+     "success_rate": 0.003906,
+     "crash_rate": 0.058594,
+     "timeout_rate": 0.9375,
+     "late_wind_belief_acc": 0.1605,
+     "pos_decode_acc": 1.0,
+     "unseen_wall_acc": 0.7203
+    },
+    "Exact_Bayes_Filter_Ref": {
+     "arm": "Exact_Bayes_Filter_Ref",
+     "episodes": 256,
+     "success_rate": 0.796875,
+     "crash_rate": 0.097656,
+     "timeout_rate": 0.105469,
+     "late_wind_belief_acc": 0.9861,
+     "pos_decode_acc": 1.0,
+     "unseen_wall_acc": 1.0
+    },
+    "Privileged_Wind_Oracle": {
+     "arm": "Privileged_Wind_Oracle",
+     "episodes": 256,
+     "success_rate": 0.792969,
+     "crash_rate": 0.050781,
+     "timeout_rate": 0.15625,
+     "late_wind_belief_acc": 1.0,
+     "pos_decode_acc": 1.0,
+     "unseen_wall_acc": 1.0
+    }
+   },
+   "gates": {
+    "nuisance_drop_vs_vanilla_pct": 100.0,
+    "nuisance_drop_vs_sigreg_pct": 100.0,
+    "gate_ge_50pct_nuisance_drop": true,
+    "static_wall_gating_retention_pct": 99.51,
+    "gate_ge_95pct_wall_retention": true,
+    "hidden_wind_sr_gain_vs_strongest_base_pp": 46.87,
+    "hidden_wind_sr_gain_vs_sham_pp": 73.83,
+    "gate_ge_5pp_vs_strongest_baseline": true,
+    "gate_strictly_beats_sham": true,
+    "max_future_frame_leakage": 0.0,
+    "gate_zero_future_leakage": true,
+    "cca_fp32_vs_fp64_max_sval_err": 8.233863350026738e-06,
+    "gate_cca_fp32_fp64_le_1e5": true,
+    "ALL_PASS": true
+   }
+  }
+ }
+}

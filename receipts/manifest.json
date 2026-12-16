@@ -1,0 +1,91 @@
+{
+ "schema": "jepa-ops-manifest/v1",
+ "total_bytes": 2200576,
+ "files": [
+  {
+   "file": "a100.json",
+   "bytes": 54513,
+   "sha256": "bfb3f84f346ed16843517aba5bfe6f2f13301607f7df2b7084e4e3588f896274"
+  },
+  {
+   "file": "r5_1.json",
+   "bytes": 324215,
+   "sha256": "d8512713341e3f2286193aef137d8cf490db558f664c99c94527e47f7bd62602"
+  },
+  {
+   "file": "w1_exp1.json",
+   "bytes": 15202,
+   "sha256": "c92ec3257db5cdc0fa2d283b5eefd0263cf2c823ce967a003e6d563faf732732"
+  },
+  {
+   "file": "w1_exp2.json",
+   "bytes": 79994,
+   "sha256": "4d15ebd23ada3c6f0ff3db54331f57f4d41735071908933f2affe65f63e38bcd"
+  },
+  {
+   "file": "w2_exp3.json",
+   "bytes": 11950,
+   "sha256": "76b73044dcb4aebe5d771364b948f65e3582a879d65b83d1c297742cf4f7ef68"
+  },
+  {
+   "file": "w2_exp4.json",
+   "bytes": 6325,
+   "sha256": "a8a0d93cbb034e40929d90021686fde1b4f19b8dbf4cf448bcd3d37369d41839"
+  },
+  {
+   "file": "w4a.json",
+   "bytes": 79335,
+   "sha256": "b79ebf76de80f53a814577889b2d904a10123f4ac3ca27399ccde41ce5bbbfbd"
+  },
+  {
+   "file": "w4b.json",
+   "bytes": 149843,
+   "sha256": "bcf3d762e55a6bee94f0aab425532fe956f09b92fde0e7706b3430b37c1b9a24"
+  },
+  {
+   "file": "wc1.json",
+   "bytes": 120075,
+   "sha256": "2714a15abc439118e8712c639fb90749c0dfe31729f04fe7b25cb7a803216bd7"
+  },
+  {
+   "file": "wc2.json",
+   "bytes": 219969,
+   "sha256": "42824ff543383ef5d02412a7ed8c0744e5f938dcb4c4822f1446a31fc4e9733e"
+  },
+  {
+   "file": "wc3.json",
+   "bytes": 53245,
+   "sha256": "2440465047c3b46558bad71214546e05cfe80402f4a00dc1ed86cf9d38163af2"
+  },
+  {
+   "file": "wc4.json",
+   "bytes": 41607,
+   "sha256": "b5a3c4da003cc698562842ed2647897b486eeddccffc0f75b2aff148bc2f14d8"
+  },
+  {
+   "file": "wc5.json",
+   "bytes": 83148,
+   "sha256": "51ab9df36e77758a17eb535ac8703c9148d5115ed42ea2aad53b732cbd4f613c"
+  },
+  {
+   "file": "wc6.json",
+   "bytes": 762036,
+   "sha256": "43de7ba44a6f0e68e271b6471aa383bfb6654e15f37496c18268d9ede5a661fe"
+  },
+  {
+   "file": "wc7.json",
+   "bytes": 90924,
+   "sha256": "74f6dd58ba0df7818f7a7b580396d863aaafa84fa4d1a3f384710f8f294a73ca"
+  },
+  {
+   "file": "wc8.json",
+   "bytes": 105802,
+   "sha256": "4673f4581874f691f2fd200eddf5cff811aed6e4501345fafd4f69dc0d1091e4"
+  },
+  {
+   "file": "ledger.json",
+   "bytes": 2393,
+   "sha256": "1caa4c7080bedf32712adebccecfb5965da16600c9d7f62b8dd2182c71f97b00"
+  }
+ ]
+}

@@ -1,0 +1,1604 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1F4E79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Mathematical Operators for JEPA World Models: Exact Counterexamples, Compositional Limits, and Hardware Boundaries},pdfauthor={Kevin Rajan}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\killg}{\textsc{kill}}
+\newcommand{\keep}{\textsc{keep}}
+\newcommand{\audit}[1]{\textcolor{ink}{\small\textsf{[#1]}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.2em}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.65}
+\raggedbottom
+\title{\vspace{-2em}\textbf{Mathematical Operators for JEPA World Models}\\[.25em]
+\large Exact Counterexamples, Compositional Limits, and Hardware Boundaries}
+\author{Kevin Rajan\\[-.1em]\small Zer0}
+\date{\small Research preprint \enspace$\cdot$\enspace December 16, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+When do two histories that look identical to a world model require different actions?
+We construct such pairs for spatial pooling, action order, contact, exit timing and
+persistent uncertainty. We then ask whether restoring the missing information improves
+control. Across 15 preregistered operator, composition and simulation studies, a
+second spatial moment raises identical-object success from 22.5\% to 92.5\%, an
+oblique cubic resolves a three-view ambiguity, and action-only planning succeeds
+on 100\% of discrete and 92.58\% of continuous navigation episodes.
+A composite planner beats sham and sequence controls on 32/32 families, yet only
+three of six components pass the joint necessity criteria. Its distilled controller
+has zero shifted success. A separate 480-pair LIBERO comparison gains 16.67
+percentage points, while coupled contact, bimanual recovery, paid viewpoint
+selection and two further control pilots expose limits to transfer. The reported
+cloud estimate is \$29.10--\$29.33 at contemporaneous regional rates, with
+accounting scope discussed in Section~\ref{sec:cost}.
+We separate algebraic sufficiency, empirical utility and deployment evidence.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A robot sees a pair of identical objects. Their centroid is exactly where its
+target centroid should be. Can it insert both objects into a pair of slots?
+Rotating the pair about its center leaves the representation unchanged and
+can turn a safe insertion into a collision. A perfect predictor of that
+representation would still leave the robot guessing.
+
+Joint-embedding predictive architectures (JEPAs) predict features of an
+unobserved target from context \cite{ijepa}. With actions as inputs, a
+predictor can also score proposed futures \cite{vjepa}. There are two separate
+places to lose a decision. An encoder may remove a variable needed to choose
+the action. A planner with the right variables may still price an action as
+if it could choose the outcome of a gust of wind. We study both errors. Our
+comparators are the implementations in these experiments. The proofs concern
+specified observation and planning interfaces and leave open what an unrestricted
+sequence learner can discover.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{../assets/fig1_teaser.pdf}
+\caption{From isolated operators to decisions. Spatial and dynamical experiments
+test a particular information loss. The composite study asks which repairs matter
+on the same trip. Transfer, risk and cost gates can reject a candidate even when
+prediction improves. Percentages in different panels have different denominators.}
+\label{fig:teaser}
+\end{figure}
+
+\paragraph{A testable unit of analysis.}
+Let $h$ be a public history, $T(h)$ a proposed summary, and $\mathcal A^*(h)$
+the set of cost-minimizing actions under the physical law. If
+\[
+ T(h)=T(h')\quad\text{and}\quad
+ \mathcal A^*(h)\cap\mathcal A^*(h')=\varnothing,
+\]
+a policy measurable with respect to $T$ cannot be optimal on both histories.
+For two equally likely cases with different required binary answers, any such
+policy has accuracy at most $1/2$. We call this a collision of the interface.
+The argument depends on what the policy observes. An extra camera, a retained
+command prefix or a specific calibration pulse can invalidate it. Each repair
+therefore comes with an explicit observation contract.
+
+\paragraph{From a collision to an experiment.}
+We first solve a finite example exactly or check a numerical identity against
+an independent double-precision calculation. We next replace the informative
+operation by a control of comparable width, called a sham, and compare on
+matched physical tasks. Finally we test joint use, transfer and cost. This
+progression matters. On unseen mazes a local map already reaches 200/200
+twice. A second moment shows its value only when two interchangeable objects
+share the same detector. Similarly, an isolated disagreement sampler yields
+$18.50$--$18.70\times$ variance reduction but fails its efficiency gate when
+asked to estimate several contrasts together.
+
+\paragraph{Five negative results that change the conclusions.}
+Wave 4 makes it possible to state where the isolated results stop.
+\begin{enumerate}
+\item The composite teacher fails the same-world necessity criterion, the
+margin over cross-entropy search and the shifted irreversible-loss limit.
+Its adaptive evaluation also fails.
+\item A fast, batch-one student copies the probe decision much more often
+than the command. It completes no shifted deliveries.
+\item The single-port convex assumption fails on coupled MuJoCo contacts.
+The subsequent donor-only residual policy, trained without that port, fails
+its development screen.
+\item An oblique view resolves the ambiguity, but paying to move the camera
+loses to a fixed fourth view. Padding the measurement kernel multiplies
+arithmetic by $25.6$ without changing the cubic output.
+\item The coupled-contact solver misses its prediction and docking margins.
+The change alarm fails benchmark admission and timely detection. Both lose
+the specified all-in accelerator comparison.
+\end{enumerate}
+We use \killg{} for the particular claim or candidate that failed a gate.
+Neither the five groups above nor Fig.~\ref{fig:teaser} constitute a vote
+over independent trials. The same world can supply several tests.
+
+\paragraph{Reading the evidence.}
+The 15-study count covers FES-JEPA, Experiments 1--4, WC1--WC5, W4A,
+W4B and WC6--WC8. R5-1 is a separate, earlier checkpoint comparison,
+included as evidence about simulated robotics. The blue claim identifiers refer to
+\path{docs/claim-evidence-map.md}. Unless specified otherwise, paired
+seed results appear in order 11 then 29. We use SR for task success rate,
+pp for percentage points, and OOD for an out-of-distribution evaluation.
+
+\section{Anti-Goodhart evaluation and verification contract}\label{sec:evaluation}
+\subsection{A shortcut screen precedes candidate evaluation}
+A lookup policy can appear to plan when training trajectories already cover
+the relevant starts and goals. We therefore ask first how much success is
+available to a policy without a learned dynamics model. The \texttt{wmaudit}
+reports \cite{wmaudit} include random play (floor), a strong feasible reference (ceiling),
+straight motion, recorded actions and lookup. For a shortcut with success
+$s$, floor $f$ and ceiling $c>f$, covered gain is $(s-f)/(c-f)$.
+We retain both raw counts and the strongest covered lookup. In the audited
+collection, 19/38 entries passed the floor check, 18/38 passed straight motion,
+and 0/38 passed lookup or the combined admission check. The entries include
+variants of a task. They are a finite inventory of reports, with no claim
+to represent the entire field. \audit{C1}
+
+The default guards require covered lookup at most .50, floor at most .05,
+ceiling at least .90 and no task already solved at reset. The stricter
+synthetic screen adds a disjoint panel per family. Each specified shortcut
+may solve at most 30 of 200 tasks, at least 196 must have a privileged
+feasible witness, and covered lookup must stay below .20. These count cutoffs
+test raw Bernoulli rates against .20 and .95 at one-sided 95\% confidence.
+Normalized coverage has its own gate. For stochastic worlds, feasibility
+with hidden state and success from public observations answer different
+questions. Later screens also require an observation-compatible reference.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Experiment 1. Each family has four seeds with 50 fresh tasks each.
+All five pass their own admission checks. A successful oracle establishes
+feasibility. No learned candidate is evaluated in this table.}
+\label{tab:admission}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & Oracle & Random & Straight & Pixel lookup & State lookup\\
+\midrule
+Multi-door counterfactual & 200 & 0 & 0 & 0 & 3\\
+Matched-centroid doors & 200 & 0 & 0 & 0 & 0\\
+Twin block push & 200 & 0 & 0 & 0 & 0\\
+Swept slalom & 200 & 0 & 0 & 0 & 0\\
+Twin puck push & 200 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Experiment 1 swept 32 configurations using 4,096 vectorized environments
+and a horizon of 128. Oracle and shortcut outcomes guide benchmark design.
+The five retained families in Table~\ref{tab:admission} have zero reported
+train--evaluation layout overlap and zero geometry disagreements. These
+are the checks actually run for Experiment 1. Wave 4 additionally calls for
+replay and planning lookup per family. A pooled pass can conceal a failure
+of that rule, as WC7 illustrates. \audit{C2--C3}
+
+\paragraph{What the verdicts mean.}
+Admission qualifies a task for testing. A mechanism result compares a
+specified operation with controls. A candidate \keep{} under the maze
+contract also requires a gap to the oracle of at most .02, a positive paired
+difference and McNemar $p\le .05$ against each applicable lookup, verified
+guards and no failed guard. Native robot comparisons use their own success
+criteria. We retain a development failure as such and use
+\textsc{inconclusive} where the relevant measurement could not be made.
+
+\subsection{Units, uncertainty and multiplicity}
+For independent paired binary tasks write $b$ for candidate-only wins and
+$c$ for reference-only wins. Conditioning on discordance gives the exact
+one-sided McNemar tail \cite{mcnemar}
+\[
+ p_+=2^{-(b+c)}\sum_{k=b}^{b+c}\binom{b+c}{k}.
+\]
+We use the reported tail for each study. The two-sided form doubles the
+smaller tail, capped at one. For example, the multi-maze comparisons in
+Section~\ref{sec:spatial} use two-sided values. When assignment is blocked,
+let $D_j$ be the net gain in block $j$. Under within-block exchangeability,
+the reference law for the total is $\sum_j \epsilon_j |D_j|$ with independent
+fair signs $\epsilon_j$. Its upper tail can be computed by convolving the
+two-point masses. Section~\ref{sec:robot} reports this test alongside the
+pair-level result. Swapping an entire block preserves dependencies that
+independent flips of its constituent pairs would destroy.
+
+For related trajectories we pair policies on common random inputs (a
+\emph{tape}) and summarize by procedural family. A sign test asks how often
+a contrast has the preferred direction. A bootstrap over families estimates
+uncertainty in the magnitude. Replaying a tape, changing a training seed,
+or measuring many ticks of one trajectory does not enlarge the family
+count. For a declared family of $m$ tests, Holm's procedure compares ordered
+$p_{(j)}$ with $\alpha/(m-j+1)$ until the first failure \cite{holm}.
+We report which tests were grouped and distinguish a corrected decision
+from a pointwise confidence interval.
+
+\paragraph{Design versus execution.}
+The Wave 4 plan proposed a common one-sided family of nine primary claims,
+counting ties as nonwins, and a separate interaction family. The W4A analysis
+instead computed two-sided signs on nonzero differences and applied Holm
+jointly to the six single and fifteen pair effects within each seed.
+The win-count denominator remained 32. WC7 reports a separate nine-claim
+correction. We preserve the executed decisions and make no pooled
+familywise-error claim across experiments. The distinction is material for
+effects concentrated in a minority of families. \audit{C22--C25}
+
+\subsection{What an independent verifier checks}
+We use rational arithmetic for finite constructions whose coefficients
+permit it, and CPU FP64 for numerical identities, transition checks and
+physical replay. The strongest test reconstructs outcomes from actions and
+freshly recomputed physical events. Other studies supply a smaller parity
+panel, a count comparison or a numerical invariant. We name that scope at
+each result. An FP64 match can exclude a scoring discrepancy while leaving
+a misspecified model intact.
+
+At a fixed batch shape we hold the tested example fixed, change the other
+rows, and compare outputs and forbidden cross-row derivatives. Frozen
+batch-normalization (BN) statistics must stay unchanged. A deliberately
+leaking control and a legitimate nonzero derivative guard against vacuous
+zeros. The robotics checks below require exact $0.0$. Changing batch shape
+can change reduction order. Experiment 2 used an earlier FP32 tolerance
+of $10^{-5}$ and measured a maximum dynamic difference of
+$4.77\times10^{-7}$ and a static difference of $0.0$ at batch size 64.
+A causal check separately perturbs future frames. Passing one of these
+checks says little about the others. \audit{C8,C13,C30,C34}
+
+\paragraph{Pricing convention.}
+We apply rates recorded for the region and slice at run time. A Spot
+Cloud TPU v6e-4 cost \$7.128 per hour in EU-West4 versus \$1.839 in US-South
+and \$2.417 in US-East. We distinguish warm throughput, elapsed-price
+estimates and conservative reservation charges. Provisioning uncertainty,
+earlier rate assumptions and the CPU comparator are explicit in
+Section~\ref{sec:cost}.
+
+\section{Spatial and multi-view equivariant moments}\label{sec:spatial}
+Figure~\ref{fig:spatial} separates two ways a camera can lose geometry.
+A detector can pool away a distinction present in the pixels. A set of
+cameras can also fail to record the distinction in the first place.
+The former suggests changing the readout, the latter changing the view.
+
+\subsection{FES-JEPA on unseen door layouts}
+Factorized Equivariant Scene-Conditioned JEPA (FES-JEPA) represents a
+controllable keypoint separately from a dense scene map. A shared patch
+encoder supplies a feature and a confidence at each cell. Confidence-weighted
+pooling over available frames reduces the effect of an agent temporarily
+covering a wall. Inverse dynamics trains the moving keypoints. During
+planning, the scene remains fixed while the keypoint moves through imagined
+states. A local residual model takes the form
+\[
+ \widehat u_{t+1}=u_t+f_\theta\bigl(a_t,\{M(u_t+\delta),
+                         \chi(u_t+\delta)\}_{\delta\in\mathcal N}\bigr).
+\]
+Here $\mathcal N$ is the $3\times3$ neighborhood, $M$ is sampled bilinearly,
+and $\chi$ encodes the board boundary. With multiple pointers, relative
+offsets can also enter $f_\theta$. Translating the map and the query by the
+same amount preserves each sampled feature when the boundary is transformed
+consistently. A static wall can therefore affect every predicted step
+without moving in any training example. Dynamic programming uses the
+task-specific predicted transitions.
+
+The recorded configuration uses 1,000 episodes of 60 frames, 2,000
+first-stage steps and 3,000 refinement steps. The admission records
+identify the two multi-maze panels as \texttt{grid9-multimaze-l1}
+and \texttt{grid9-multimaze-l2}. B0 denotes the ETA-JEPA baseline.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Unseen multi-maze tasks on NVIDIA A100-40GB. Each row uses 200
+paired tasks. L2 adds flicker and a distractor. The last column compares
+FES-JEPA with the learned baseline B0.}
+\label{tab:maze}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & FES-JEPA & B0 & Pixel lookup & Planning lookup & McNemar $p$\\
+\midrule
+L1 & 200 & 21 & 0.0\% & 1.5\% & $2.61\times10^{-54}$\\
+L2 & 200 & 16 & 1.5\% & 1.5\% & $8.16\times10^{-56}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two FES-JEPA candidates received \keep{}. State lookup was the
+strongest shortcut, with raw rates .135 and .18 at a floor of .015 and
+ceiling of one. Both covered rates were below .20. The gains over B0 were 89.5 and
+92.0 pp, and the paired $p$ against planning with pixel lookup was
+$9.96\times10^{-60}$ on each level. The original Grid9 regression has a
+different purpose. FES-JEPA solved 1,982/2,000 tasks (99.10\%) and stayed
+within 2 pp of the best recorded rate on all ten benchmarks. For instance,
+on the far L1 and L2 tasks both FES-JEPA and the reference solved 192/200.
+The two multi-maze panels carry the direct evidence about unseen doors.
+\audit{C4--C5}
+
+The zero-shot topology summary reports 100\% on shifted columns and the
+four-room cross, 88.6\% on random 14-wall layouts and 67--73\% on horizontal
+walls. These are descriptive stress results from the earlier synthesis.
+They do not have the paired denominators and certification of
+Table~\ref{tab:maze}. In particular, translating a wall and changing its
+orientation test different symmetries. A shared local rule need not commute
+with rotations. \audit{C6}
+
+\subsection{Identical objects and the second moment}
+For nonnegative pixel weights $w_i$, keep mass $m=\sum_iw_i$ and, when
+$m>0$, form
+\[
+ \mu=m^{-1}\sum_i w_i x_i,\qquad
+ C=m^{-1}\sum_iw_i(x_i-\mu)(x_i-\mu)^\top.
+\]
+Computing centered products directly avoids subtracting two large raw
+moments. The mass distinguishes an empty detector from a concentrated one.
+Normalizing alone would discard that information.
+
+\begin{proposition}[Two equal point masses]\label{prop:pair}
+Let a detector measure two equally weighted positions in $\R^d$.
+If each is blurred by the same centered kernel of known covariance,
+subtract that covariance from $C$. For the resulting leading eigenpair
+$(\sigma,v)$ with $\|v\|=1$, the unordered pair is
+$\{\mu+\sqrt{\sigma}v,\mu-\sqrt{\sigma}v\}$.
+\end{proposition}
+\begin{proof}
+Write $x_1=\mu+d$ and $x_2=\mu-d$. The between-center covariance is
+$dd^\top$ by direct expansion. Independent additive blur contributes
+only its own covariance. For $d\ne0$ the sole positive eigenvalue is
+$\|d\|^2$ and its unit eigenvector is $\pm d/\|d\|$. The sign exchanges
+the points. If $d=0$, both recovered positions equal $\mu$.
+\end{proof}
+
+For example, $\{(7,1),(1,7)\}$ and $\{(1,1),(7,7)\}$ have the same
+centroid $(4,4)$ and diagonal variances $(9,9)$. Their cross-covariances
+are $-9$ and $+9$. Keeping only marginal variances would repeat the
+original error. Under $x\mapsto Rx+t$ with orthogonal $R$, the mean becomes
+$R\mu+t$ and the covariance becomes $RCR^\top$. Symmetric queries at the
+two decoded positions preserve this transformation. Object identity across
+time, unequal weights, clipped kernels, and three or more objects require
+additional information. In particular, the proposition supplies no
+assignment of velocities.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment 2. All 15 cells were run, with 200 tasks per cell.
+The last column counts discordant twins in favor of FES-Moment and
+its comparator, respectively. All four paired McNemar tests pass Holm
+at .05. Exact tails are listed in \audit{C7}.}
+\label{tab:twins}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Detector and readout & Twins & L1 & L2 & Moment only / other only\\
+\midrule
+FES-Moment & \textbf{185} & 200 & 200 & ---\\
+Local map & 45 & 200 & 200 & 140 / 0\\
+Dimension-matched sham & 3 & 200 & 200 & 182 / 0\\
+Centroid only & 0 & 14 & 16 & 185 / 0\\
+Full heatmap & 0 & 5 & 6 & 185 / 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The repeated-object task passed its own screen with 200 oracle successes,
+one straight success, and zero random or lookup successes. In Table~\ref{tab:twins}, the moment
+readout solved 92.5\%, compared with 22.5\% for the local map, 1.5\%
+for the sham and 0\% for each remaining control. On the matched-centroid
+probe its measured feature separation was 1.1218, versus
+$2.95\times10^{-13}$ for the local map and centroid. Retention on L1 and
+L2 was exact relative to the local map. A full heatmap contains enough
+information in principle. Its failure here concerns the fitted readout
+and training budget. \audit{C7--C8}
+
+\subsection{WC6. A cubic invisible to three cameras}
+Consider a rigid frame with four identical markers and balanced sign
+$s\in\{-1,1\}$,
+\[
+ \mathcal X_s=\{(x,y,sxy):x,y\in\{-1,1\}\}.
+\]
+At the lateral corner $(1,1)$, the pin must enter at depth $-s$. Each
+of the three axial projections $xy,yz,zx$ is the same four-point measure
+for either sign. This equality concerns the entire additive orthographic
+image under common rendering. Even a perfect encoder of the three images
+has sign accuracy at most $1/2$. Both clouds also have zero mean and
+identity covariance. Consequently \emph{any} added orthographic view
+compressed to moments through order two leaves this sign unresolved.
+
+Take $u=(x+y)/\sqrt{2}$ and $v=z$. The marginal skews vanish, but
+\[
+ \E[u^2v]=\tfrac12\E[(x^2+y^2)z]+\E[xyz]=s.
+\]
+With the unnormalized axis $x+y$ the reading is $2s$. The new measurement
+is a cross-moment in a single view and requires no cross-camera point
+matching.
+
+\begin{proposition}[Calibrated cubic tomography]\label{prop:cubic}
+For a centered symmetric third moment in three dimensions, the stack of
+$\operatorname{Sym}^3(P_c)$ for the three axial cameras has rank nine
+and null coordinate $xyz$. Four distinct viewing planes through the
+origin give rank ten under exact projection.
+\end{proposition}
+\begin{proof}
+A camera with rows $p,q$ measures the four coefficients, up to known
+multiplicities, of the restriction of the homogeneous cubic
+$T[r,r,r]$ to $r=ap+bq$. The coordinate planes expose every degree-three
+monomial except $xyz$. More generally, vanishing on a plane implies
+divisibility by its defining linear form, as is seen by making that form
+a coordinate. A nonzero cubic can have three distinct such factors. A
+fourth would exceed its degree. The ten-dimensional domain therefore has
+trivial kernel with four distinct planes.
+\end{proof}
+
+Proposition~\ref{prop:cubic} identifies the cubic tensor. Reconstructing an arbitrary point
+set would require more information. With $H$ the $16\times10$ stacked map, least squares amplifies
+a measurement perturbation by at most $1/\sigma_{\min}(H)$ in Euclidean
+norm. Distinct planes can still be nearly redundant. The controller
+charges a rejected rig with condition number above 50 as a failed delivery.
+Before pixelization, the maximum reconstruction errors over 483 accepted
+configurations were $3.504464236018675\times10^{-15}$ in FP64 and
+$1.1920928955078125\times10^{-7}$ in TPU FP32. The canonical condition
+number was 2.70. \audit{C9}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{../assets/fig2_spatial_moments.pdf}
+\caption{Spatial tests. The repeated-object comparison isolates a loss
+hidden by perfect maze retention. WC6 distinguishes measuring the fourth
+plane from paying to select it. The high-noise stress condition defeats
+socket completion even with the analytic reference.}
+\label{fig:spatial}
+\end{figure}
+
+\paragraph{Learning, sensing and failure under noise.}
+The task requires a correct pin decision followed by passage through
+randomized sockets. Each seed uses 32 families, 128 tapes per family
+and four bays. The controller uses calibrated views to predict novel
+cubic measurements. The active arm achieved 100\% balanced sign accuracy,
+zero abstention and a 99.8\% reduction in novel-view mean squared error
+against each of the equal-width sham and full-view transformer. With
+the fourth view withheld, the sign accuracies were 49.6\% and 49.9\%.
+These controls separate a geometric information limit from the learned
+comparison on four images.
+
+\begin{table}[htbp]
+\centering\small
+\caption{WC6. Paired differences over 32 families, in percentage points.
+Each interval is a 95\% family bootstrap interval. The first two contrasts
+use raw success, the third includes the camera fee.}
+\label{tab:wc6}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Active cubic minus & Seed 11 & Seed 29\\
+\midrule
+Axial-marginal sham & $+93.09\ [92.29,93.87]$ & $+92.87\ [92.21,93.55]$\\
+Full-view transformer & $+92.63\ [91.63,93.55]$ & $+91.99\ [91.06,92.85]$\\
+Fixed fourth, after fee & $-2.24\ [-2.63,-1.84]$ & $-2.29\ [-2.67,-1.89]$\\
+Analytic inverse & $0.00\ [0.00,0.00]$ & $0.00\ [0.00,0.00]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two contrasts in Table~\ref{tab:wc6} won 32/32 families on both
+seeds (one-sided $p=2.33\times10^{-10}$ each). Raw active success was
+98.6\% and 98.5\%. After the fee it was 96.2\% and 96.1\%, below
+98.5\% and 98.4\% for the free fixed view. Neither seed won a family
+on that contrast. A required gain of 3 pp was missed. The analytic
+inverse tied the learned controller on physical success. \audit{C10--C11}
+
+On the 64-tape stress panels, active success was 98.7\% and 98.5\%
+with jitter, 92.5\% and 92.9\% with missing rays, and 96.9\% on both
+seeds under perspective. Perspective raised three-view sign accuracy
+to 64.7\% on seed 29, outside the orthographic theorem. At three times
+nominal pixel noise, all arms including the analytic reference delivered
+0\%. Active sign accuracy remained 73.1\% and 74.0\%, but the socket
+test failed throughout. A correct binary decision alone does not imply
+precise enough geometry for the rest of the route.
+
+\section{Dynamics, planning, contact, order and risk}\label{sec:dyn}
+The experiments in Fig.~\ref{fig:dyn} ask which parts of a trajectory
+a controller may change and which it must predict. We start with fully
+observed transitions, then introduce hidden memory, mechanical constraints
+and decisions made before the outcome is known.
+
+\subsection{Experiment 3. Which randomness can a controller change?}
+Let $P_a(i,j)$ be a physical transition matrix, $\mu(a\mid i)>0$ a
+reference distribution on legal actions, $c_{ia}$ the step cost and
+$\lambda>0$ a price on deviation from $\mu$. A linear Feynman--Kac
+transfer weights next states by desirability $\exp(-V_j/\lambda)$.
+Its interpretation depends on what can be controlled.
+
+\begin{proposition}[Action-only control]\label{prop:action}
+For a controller paying $\lambda\KL(\pi\Vert\mu)$ at each decision and
+unable to alter $P_a$, the optimal update and action probabilities are
+\begin{align}
+ Q_{ia}&=c_{ia}+\E_{P_a(i,\cdot)}V,\nonumber\\
+ V'_i&=-\lambda\log\sum_a\mu(a\mid i)e^{-Q_{ia}/\lambda},\qquad
+ \pi^*_{ia}=\mu(a\mid i)e^{(V'_i-Q_{ia})/\lambda}.\label{eq:bell}
+\end{align}
+Replacing the continuation expectation by $-\lambda\log\E_{P_a}e^{-V/\lambda}$
+underprices action $a$ by
+\[
+ \delta_{ia}=\E_{P_a}V+\lambda\log\E_{P_a}e^{-V/\lambda}\ge0 .
+\]
+Equality holds precisely when $V$ is constant on the support of the row.
+\end{proposition}
+\begin{proof}
+The objective at a state equals $V'_i+\lambda\KL(\pi\Vert\pi^*_{i})$
+by substitution, the standard regularized Bellman calculation
+\cite{geist}. Jensen's inequality for the strictly convex exponential gives
+the sign and equality condition. Applying the same variational calculation
+to the outcome distribution shows where the optimistic alternative gets
+its advantage. It can tilt the physical row toward good outcomes.
+\end{proof}
+
+A useful local diagnostic follows by expanding the log moment-generating
+function around a constant continuation value. The leading term of the
+gap is $\operatorname{Var}(V)/(2\lambda)$. In the small-variance check the
+maximum relative error of this approximation was 0.471\%. For large rare
+losses we use the exact expression.
+
+\paragraph{A ring with a risky short route.}
+In a 20-state ring, an eight-step route exposes the agent to seven possible
+failures. A twelve-step route avoids them. A step costs one, terminal
+failure costs 100, the horizon is 16 and $\lambda=1$. With failure
+probability .15 per exposed move, the linear transfer assigns 96.0935\%
+first-action probability to the risky path. Forward propagation under
+the physical transition law gives 69.15\% crashes and expected cost
+74.22. Equation~\eqref{eq:bell} assigns the risky path probability
+$2.521\times10^{-7}$, with crash probability $3.88\times10^{-8}$
+and expected cost 12.75. At zero failure probability the maximum
+value difference is $0.0$. The discrepancy therefore persists with an
+exact dynamics model only when the outcomes in this fixture diverge.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment 3. Percentages on 512 discrete episodes per arm
+(32 scenes) and 256 continuous episodes per arm (16 worlds). Continuous
+motion is scored against swept collisions. CEM is the cross-entropy method.}
+\label{tab:planning}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Discrete maze} & \multicolumn{2}{c}{Continuous 2D}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Planner & SR & Crash & SR & Crash\\
+\midrule
+Matched-cost CEM & 11.91 & 42.97 & 10.16 & 42.97\\
+Linear Feynman--Kac & 33.98 & 55.66 & 21.48 & 56.64\\
+Action-Bellman, dense & \textbf{100.00} & 0.00 & \textbf{92.58} & 0.00\\
+Action-Bellman, positive low rank & 72.66 & 6.84 & 86.33 & 0.00\\
+Unconstrained Nystr\"om & 0.00 & 9.18 & 0.00 & 6.25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dense update of Proposition~\ref{prop:action} gained 88.09 and 82.42 pp over CEM. A separate 64-episode
+FP64 check of the linear method produced 75.00\% crashes in the maze.
+It is a different panel from the 55.66\% in Table~\ref{tab:planning}.
+For the corrected planner, independent CPU FP64 replay agreed on 100\%
+of non-tied actions and had a 0.00 pp success gap in both environments.
+Nonnegative low-rank transitions avoided barrier tunneling, yet still lost
+success against the dense planner. The unconstrained approximation produced
+negative entries and barrier mass. Preserving probability is a necessary
+sanity check and leaves approximation quality to be measured. \audit{C12a--C12b}
+
+\subsection{Experiment 4. Causal Spectral FES with hidden wind}
+A feature trained to retain only what changes can discard the doorway that
+decides whether a move succeeds. At fixed initial pose, cross geometry $m$,
+distractor $d$ and action $a$. For a fixed target encoder write $Y_{mda}$
+for its one-step increment. Define
+\begin{align*}
+ D_{ma}&=\E_dY_{mda}-\E_{d,a'}Y_{mda'},&
+ G_{ma}&=D_{ma}-\E_{m'}D_{m'a},\\
+ N_{mda}&=Y_{mda}-\E_{d'}Y_{md'a}.
+\end{align*}
+$D$ extracts the action contrast, $G$ captures variation of this contrast
+with geometry, and $N$ measures sensitivity to the randomized nuisance.
+The assignments depend on the interventions. A flicker correlated with an
+unobserved wind would change the meaning of the subtraction. Thin QR
+factorizations of the centered data matrices reduce the canonical
+correlation calculation to the singular values of $Q_x^\top Q_y$ on the
+retained column spaces.
+
+\begin{proposition}[Memory after eliminating a hidden variable]
+For $x_{t+1}=Ax_t+Bu_t+Cy_t$ and $y_{t+1}=Dy_t+Ex_t+Fu_t$,
+\[
+ x_{t+1}=Ax_t+Bu_t+CD^t y_0+
+       \sum_{k=0}^{t-1}CD^k(Ex_{t-1-k}+Fu_{t-1-k}).
+\]
+\end{proposition}
+\begin{proof}
+Iterate the second recurrence from $y_0$ and substitute into the first.
+The initial-condition term remains even if no further input is applied.
+\end{proof}
+
+This discrete example of the Mori--Zwanzig memory mechanism \cite{memory}
+gives a concrete reason to test the lag profile before fixing a history
+length. The linear fixture reconstructed to $2.84\times10^{-14}$ in
+FP64. The empirical kernel magnitude for an episode-constant wind went
+from .259 at lag zero to .239 at lag 19. The fast-switching reference
+went from .241 to .013. The identity is exact for the displayed linear
+system. A fitted nonlinear belief head has no such guarantee.
+
+On 256 training and 64 disjoint test mazes, four seeds gave 256 test
+episodes per arm. Hidden-wind SR reached 74.22\%, against 27.34\% for
+untargeted SIGReg, 16.41\% for vanilla FES and 0.39\% for shuffled
+interventions. The Bayes reference reached 79.69\%. The proposed model
+retained 99.51\% of the measured wall response, reduced observed nuisance
+sensitivity to .0000 and reached 90.39\% late wind accuracy. Changing
+future frames at the tested cut points produced exactly $0.0$ change.
+The crash rate remained 12.11\%, equal to vanilla FES and SIGReg.
+Higher completion did not eliminate the hazard. \audit{C13}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{../assets/fig3_dynamics_planning.pdf}
+\caption{Dynamics and control. The ring separates a planner's implied
+action choice from its physical consequences. Subsequent panels test
+whether the corresponding information improves held-out control.
+WC1 assumes a fixed convex contact geometry. WC5 prices a world drawn
+once at the start of an episode.}
+\label{fig:dyn}
+\end{figure}
+
+\subsection{WC1. A dissipative response can violate convex contact}
+In mass-whitened coordinates let $r_i$ denote the free velocity and $x_i$
+the resolved velocity at a fixed geometry. A convex dissipation potential
+$\psi$ would give
+\[
+ x_i=\arg\min_x\{\tfrac12\|x-r_i\|^2+\psi(x)\},\qquad
+ g_i=r_i-x_i\in\partial\psi(x_i).
+\]
+Contact-Cycle JEPA tests Rockafellar's cyclic monotonicity condition
+on a finite sample \cite{rockafellar}. Define $W_{ij}=g_i^\top(x_j-x_i)$. A compatible
+potential exists exactly when every directed cycle has nonpositive weight.
+Lemma~\ref{lem:port} proves the finite statement. A maximum cycle mean
+test \cite{karp}, or a difference-constraint feasibility test after sign
+reversal, can check all cycles without listing them.
+
+To see why two-point checks miss the obstruction, set
+\[
+ A=\tfrac12\begin{pmatrix}1&-1\\1&1\end{pmatrix},\qquad x=Ar .
+\]
+Then $A^\top A=(A+A^\top)/2=I/2$, so $\|Ad\|^2=d^\top Ad$ for every
+difference $d$. Energy falls by half and all two-point inequalities pass.
+Traverse the free velocities
+\[
+ (1,0),(1,-1),(0,-1),(-1,-1),(-1,0),(-1,1),(0,1),(1,1)
+\]
+and return to the first. Each directed edge contributes $1/2$ to $W$,
+so the circulation is 4. The maximum cycle mean is 1 on the corner
+cycle, and Bellman--Ford rejects feasibility.
+
+The learned test used 128 training and 32 sealed eight-dimensional
+convex contact geometries. Each held-out geometry received a new set of
+256 probes. Independent FP64 simulation scored 640 closed-loop episodes
+at the 15\% tolerance. Prediction root mean squared error (RMSE) fell
+40.58\% and 48.81\% relative to the JEPA test-time-training baseline.
+Contact-push SR reached 75.3\% and 75.5\%, compared with 17.8\% for the baseline on both
+seeds and 65.8\% and 67.8\% for the energy-plus-two-point sham.
+The proposed arm beat both controls on RMSE in 32/32 groups. The
+corresponding control win counts were 29/32 and 26/32. Only 31/32 and 30/32 geometries individually
+passed the $10^{-3}$ feasibility tolerance even though the mean cleared
+it. Padding eight physical channels to 128 leaves 93.75\% zero.
+Section~\ref{sec:robot} tests the port assumption separately from the
+hardware question. \audit{C14}
+
+\subsection{WC2. Allocate simulation to policy disagreement}
+For two fixed policies use the same random tape $(u,v)$ and binary loss
+difference $D=L_A-L_B$. Draw the prefix $u$ from $q$ and the suffix $v$
+from the original conditional law $p(v\mid u)$. Then
+\[
+ \widehat\Delta=\frac1N\sum_{n=1}^N\frac{p(u_n)}{q(u_n)}D_n,\qquad
+ N\operatorname{Var}(\widehat\Delta)=
+ \sum_u\frac{p(u)^2m(u)}{q(u)}-\Delta^2 ,
+\]
+where $\Delta=\E_pD$ and $m(u)=\E[D^2\mid u]=\Pr(L_A\ne L_B\mid u)$.
+Conditioning proves unbiasedness when $q$ covers the support of $p$.
+Differentiating the second moment subject to normalization and the
+defensive floor gives
+\[
+ q^*(u)=\max\{p(u)/8,\ c\,p(u)\sqrt{m(u)}\}.
+\]
+Here $c$ enforces unit mass, with $q=p$ for identically zero disagreement.
+Disagreement-Conditioned Flow-JEPA uses this Doob-style change of sampling law only for evaluation.
+The physical policy and the suffix law remain fixed.
+
+In a $256\times256$ table of equally likely tapes, prefix zero has 16
+failures exclusive to A, prefix one has eight exclusive to B, and every
+remaining prefix has 64 shared failures. Hence $\Delta=1/8192$.
+Sampling for marginal failure spends effort on terms that cancel.
+Enumeration gives variances $3.66196\times10^{-4}$ under uniform sampling,
+$1.17237\times10^{-3}$ under marginal targeting and $3.15780\times10^{-6}$
+under oracle disagreement. The last gain is $115.97\times$ on this
+constructed table.
+
+The fitted proposal was checked on 2,097,152 rollouts across 32 panels
+using its actual rounded probabilities. The geometric mean variance
+reductions were $18.50\times$ and $18.70\times$, with maximum FP64 bias
+$3.47\times10^{-18}$ and 32/32 wins for both seeds. The study's own
+variance-times-cost ratios were $7.55\times$ and $9.51\times$ including
+compile, fit and inference. The first v6e-4 diagnostic led to changes
+in mode balance and square-root probability calibration for all arms.
+Confirmation used a v6e-1. This is evidence for the revised single-contrast
+experiment. Its cost calculation is specific to that campaign.
+\audit{C15}
+
+\subsection{WC3. Hall-Word JEPA and the sign of a nested command}
+For the controlled system $dx=du$, $dy=dv$, $ds=x\,dv$ and
+$dw=x^2\,dv/2$, let $X,Y$ be unit axis pulses. Concatenate in time order
+and define $C=XYX^{-1}Y^{-1}$ and $L=XCX^{-1}C^{-1}$. On a vertical
+pulse of length $b$, the increments of $(s,w)$ are $(xb,x^2b/2)$.
+Summing from rest gives
+\[
+ C\mapsto(0,0,1,1/2),\quad L\mapsto(0,0,0,1),\quad
+ L^{-1}\mapsto(0,0,0,-1).
+\]
+The nested words have identical pulse histograms and durations. Their
+first level is zero and their second level is zero because the signed
+areas cancel. Thus a level-two representation has binary accuracy at
+most $1/2$ and mean squared error at least one for the balanced $w$
+target. The ordered third-level integral $S_{uuv}$ retains the sign.
+Chen multiplication combines path segments \cite{signature} while
+preserving this order.
+
+Both seeds achieved 100\% held-out nested-word direction accuracy on
+32 groups, compared with 76.27\% and 77.83\% for the sequence baseline
+and 48.83\% and 47.36\% for the inverse-symmetric sham. In nonholonomic
+control with 20 episodes per group, SR was 97.97\% and 99.06\% versus
+4.06\% and 5.78\% for the baseline. All 32 groups favored the proposed
+operator on both endpoints. The baseline's above-chance performance is
+consistent with the proof because it receives ordered inputs. \audit{C16}
+
+\subsection{WC4. Exit-Clock JEPA predicts when and where a skill first exits}
+For transient transitions $Q$ and first-exit columns $B$, the joint
+time--face matrix is $F_t=Q^{t-1}B$. The generating function
+$z(I-zQ)^{-1}B$ follows by summing the geometric series where it
+converges. An endpoint matrix can erase the event. In a symmetric
+two-state chain with switch probability $p$, the two-step transition
+has off-diagonal probability $2p(1-p)$, identical for $p$ and $1-p$.
+Yet first departure by step two has probability $1-(1-p)^2$. At
+$p=1/8$ the endpoint is $7/32$ in both chains, while the exit probabilities
+are $15/64$ and $63/64$. Treating the first departure as irreversible
+exposes a 75 pp gap.
+
+Even the correct time and face marginals can fail. Two equally likely
+pairs $(\text{early},L),(\text{late},R)$ and their face-swapped
+counterparts share both marginals. A gate closed only at
+$(\text{early},L)$ has losses $1/2$ and zero. The product of marginals
+assigns $1/4$ to each. This is the factorization used by the sham.
+
+On 32 sealed groups, joint mean absolute errors were .016443 and .018806,
+reductions of 90.47\% and 89.95\% relative to the baseline.
+Irreversible violations fell from 82.78\% to 11.93\% and from 77.10\%
+to 11.88\% against the baseline, reductions of 85.59\% and 84.6\%.
+Completion was 1.54 and 1.57 pp below the factorized sham. An early
+04:00 UTC smoke test had a 13.67\% random floor, above the 5\% gate.
+The revised, resealed generator had a .62\% floor. We retain that design
+change as a limitation. \audit{C17}
+
+Numerical precision changes the survival calculation. At low hazards,
+rounding $1-p$ to one can erase the decrement while leaving positive
+exit mass. The measured conservation error was .4492 with BF16 and
+$1.19\times10^{-7}$ with the high-precision FP32 path. The latter
+reached 67.644 TFLOP/s on the measured v6e-1 scan. Conservation can
+also hold for the wrong model. In the history-aliasing example the
+fitted Markov hazard was .6 instead of .48 and conservation error was zero.
+
+\subsection{WC5. Frozen-World Adversarial JEPA}
+The environment draws a hidden mode once per episode. A policy $k$
+decides whether to probe, observes $y$ and follows a fixed
+response rule $d_k(y)$. For persistent mode $m$ its cost is
+$C_{km}=c(u)+\sum_y H_m(y\mid u)\ell_m(d_k(y))$.
+With nominal mode distribution $p$ and radius $\rho$, distributionally
+robust optimization \cite{dro} gives
+\begin{equation}\label{eq:dro}
+ R(k)=\sup_{\KL(q\Vert p)\le\rho}q^\top C_k
+ =\inf_{\eta>0}\left\{\eta\rho+
+ \eta\log\sum_m p_m e^{C_{km}/\eta}\right\}.
+\end{equation}
+For a fixed positive multiplier $\eta$, completing the divergence gives
+the maximizing distribution proportional to $p_m e^{C_{km}/\eta}$.
+Convex duality gives equality for a positive radius, with the zero-radius
+and worst-atom cases obtained by limits. The adversary selects the
+root distribution before observing the probe. Allowing a new distribution
+after each observation changes this optimization problem.
+
+For two modes with probabilities $(15/16,1/16)$, opposite required
+actions and unit miss cost, defaulting costs $1/16$. A probe correct
+with probability $7/8$ and costing $1/32$ gives $5/32$ in either mode.
+At $\rho=\tfrac12\log(64/15)$ the fair prior is the adverse endpoint for
+the default. Its cost rises to $1/2$ while the probe remains at $5/32$.
+A nominal preference therefore reverses. The learned head uses a proximal
+ridge update
+\[
+ W^+=W+\frac{(\delta z-W\phi)\phi^\top}{\gamma+\|\phi\|^2},
+\]
+the stationary point of $\|\delta z-W^+\phi\|^2+\gamma\|W^+-W\|_F^2$
+for $\gamma>0$. This local regression has a narrower scope than exact
+posterior inference.
+
+Across 32 sealed panels, worst-case costs were .2960 and .2969 against
+.5713 for the nominal baseline and .5711 for the memoryless sham.
+The reductions against the baseline were 48.19\% and 48.03\%, with
+32/32 wins on each seed. Nominal cost rose to .1963 and .1965 from
+.1204. The proposed policy probed throughout the informative panels
+and incurred .0000 overhead on the uninformative fixture. The nominal
+cost increase is part of the decision a user of this policy must accept.
+\audit{C18}
+
+\section{Wave 4A. Composition on a common carrier}\label{sec:composite}
+Can one task require all six mechanisms, and can a faster policy retain
+their joint effect? Figure~\ref{fig:joint} summarizes the two tests.
+We distinguish a construction with prescribed interventions from a
+learned comparison in which the remaining components can adapt.
+
+\subsection{One load, one trip, one terminal outcome}
+Two identical discs are clamped to a sled on a planar air table. A
+nonholonomic drive winds up a stroke, a brake redirects it, and a
+persistent cross-current shifts the approach to a pair of slots. The
+next fork can send the sled to a closed shutter. Both discs must reach
+the requested dock by the deadline. A drop ends the trip. A planner
+cannot compensate for a lost disc by accumulating credit on other bays.
+
+The public inputs include a 16-plane $64\times64$ image, command
+waveforms, observed cues, goal and clock. The model decodes geometry,
+brake response, word direction, cue evidence and joint exit events.
+The route head is shared. Each command combines a signed word, a
+pressure choice and a fork schedule, giving eight options. The planner
+may buy one noisy cue. We use $M,C,H,R,E,A$ for moment, contact, Hall
+word, persistent risk, exit clock and action expectation, respectively.
+In this section $R$ denotes a mechanism when used as an arm label, and
+$R(\pi)$ denotes robust cost.
+
+\subsection{Exact interfaces and the nonanticipating composition theorem}
+The following result concerns an ideal interface. It specifies when
+separately derived operations have a common probabilistic interpretation.
+Table~\ref{tab:interfaces} collects failure modes at their boundaries.
+The theorem leaves the sufficiency of a fitted representation to be tested.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Six potential conflicts between operators. The right column
+states the condition to check when moving to a new system.}
+\label{tab:interfaces}
+\begin{tabular}{@{}L{.19\linewidth}L{.34\linewidth}L{.38\linewidth}@{}}
+\toprule
+Interface & How a check can mislead & Required distinction\\
+\midrule
+Moments and force & A predictor can shrink the detected pair to reduce a contact loss. &
+Keep the mechanical metric fixed and test object geometry independently.\\
+Brake and word & A convex fit over an entire maneuver suppresses valid order effects. &
+Constrain the instantaneous port at fixed pose and material.\\
+Word and exit & A loop can end safely after crossing a boundary. &
+Inspect executed prefixes before combining segments.\\
+Belief and exit & Redrawing a hidden mode changes survival. In general
+$\sum_m b_m Q_m^2\ne(\sum_m b_m Q_m)^2$. &
+Propagate a conditional law for each persistent mode and update on survival.\\
+Exit and utility & A deadline can make a previously safe arrival useless. &
+Keep the joint time and face law independent of the goal, then score it.\\
+Precision and risk & A rounded survival probability can hide a rare event. &
+Preserve the hazard before conversion and compare conservation with FP64.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Geometry and executed prefixes]\label{lem:prefix}
+With equal, visible masses and known common blur, symmetric queries at
+the two points of Proposition~\ref{prop:pair} commute with rigid coordinate
+changes. For the drive of WC3, the signature of the executed prefix
+through level three updates the state from $(x_0,y_0,s_0,w_0)$ by
+\begin{align*}
+ x'&=x_0+S_u,& y'&=y_0+S_v,\\
+ s'&=s_0+x_0 S_v+S_{uv},&
+ w'&=w_0+\tfrac12 x_0^2S_v+x_0 S_{uv}+S_{uuv}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Rotating the sole nonzero eigenspace rotates the two recovered points
+up to exchange. Symmetric evaluation removes this ambiguity. For the
+drive, substitute $x=x_0+\int du$ into $\int x\,dv$ and
+$\tfrac12\int x^2\,dv$. The product of two identical scalar prefix
+integrals is twice the ordered second integral. Splitting the integration
+simplex at a segment boundary gives Chen multiplication. A straight pulse
+$a$ contributes $(1,a,a^{\otimes2}/2,a^{\otimes3}/6)$ in time order.
+\end{proof}
+An interruption requires the actual prefix, program counter and contact
+state. Discard the unexecuted suffix and rebase on the resolved state.
+A full-word endpoint cannot locate the first contact. Whenever identity
+matters to velocity, carry the possible assignments as part of the state.
+
+\begin{lemma}[A contact port has a metric]\label{lem:port}
+For a fixed mode and geometry, let $G$ be the positive definite mass
+metric, $g_i=G(r_i-x_i)$ and $W_{ij}=g_i^\top(x_j-x_i)$. A convex
+potential consistent with the finite observations exists if and only if
+no cycle has positive total weight. Under $x'=Tx$ for invertible $T$,
+the covector must transform as $g'=T^{-\top}g$ to preserve work.
+\end{lemma}
+\begin{proof}
+Subgradient inequalities imply $h_j\ge h_i+W_{ij}$ for $h_i=\psi(x_i)$.
+Summing around any cycle proves necessity. Conversely, add a source
+with zero-weight edges to all vertices. In the absence of positive
+cycles the longest path values $h_j$ are finite and satisfy the
+inequalities. Then
+\[
+ \psi(x)=\max_i\{h_i+g_i^\top(x-x_i)\}
+\]
+equals $h_j$ at $x_j$ and admits $g_j$ there. This is the stationarity
+condition for the metric proximal objective. Finally
+$(T^{-\top}g)^\top T\Delta x=g^\top\Delta x$.
+\end{proof}
+The interpolation conclusion is restricted to observed pairs. It does
+not identify a unique response elsewhere. In particular the image
+covariance is learned, whereas the port metric is fixed. Differentiating
+the centered covariance at positive mass gives
+\[
+ \frac{\partial C}{\partial w_i}=
+ \frac{(x_i-\mu)(x_i-\mu)^\top-C}{\sum_jw_j}.
+\]
+A contact loss allowed to change $w_i$ can therefore change the inferred
+geometry of the very probe it is meant to test. Holding the geometry
+fixed during that test removes this ambiguity.
+
+\begin{lemma}[Stopped, marked product]\label{lem:marked}
+Conditional on persistent mode and chosen waveform, let $Q_j$ propagate
+survivors and $B_j$ record first exits at fine tick $j$. Each row of
+$[Q_j\ B_j]$ is a probability vector. For a formal variable $z$, put
+\[
+ A(z)=z^H Q_1\cdots Q_H,\qquad
+ E(z)=\sum_{j=1}^H z^jQ_1\cdots Q_{j-1}B_j.
+\]
+Then $(A,E)\circ(C,D)=(AC,E+AD)$ is associative and
+$A(1)\one+E(1)\one=\one$. Expected costs accumulated before stopping
+compose as $c_{12}=c_1+A_1(1)c_2$.
+\end{lemma}
+\begin{proof}
+An exit occurs in the first block or after surviving it. The two
+disjoint events give $E$ and $AD$. A third block with exit polynomial
+$F$ gives $E+AD+ACF$ under either grouping. Conservation follows by
+substituting $B_j\one=\one-Q_j\one$ and telescoping. Only survivors
+incur the second block's running costs.
+\end{proof}
+A mark stores duration, face, event, visible cue and any safe continuation
+dock. Append remaining survivors as completion or timeout once. A safe
+mark that starts another macro uses its own continuation law. An
+absorbing loss never re-enters. Products of powers of $z$ add durations.
+
+\begin{theorem}[Nonanticipating composition]\label{thm:compose}
+Suppose Lemmas~\ref{lem:prefix}--\ref{lem:marked} apply. Each episode
+draws one mode $m$, physical noise is independent of policy randomization,
+and every option consumes at least one tick. Assume a public information
+state $I$ is sufficient in the following sense. Histories with the same
+$I$ admit the same actions and, for every legal action and mode, the same
+conditional law of duration, charged cost, first mark, next observation
+and next state. Then the stopped kernels reproduce physical expected
+cost for every fixed causal policy on that interface. Robust selection
+by~\eqref{eq:dro} is exact over any specified finite library of these
+policies.
+\end{theorem}
+\begin{proof}
+Write $r$ for remaining time and $k=(d,e,o,j)$ for a stopped outcome
+with duration $d$, mark $e$, observation $o$ and dock $j$. Let
+$K_m^a(I,k)$ be its probability and $c_m^a(I)$ the expected running
+cost excluding terminal loss. For visible docks, update a controller's
+mode belief $b$ by
+\[
+ b'_n=\frac{b_nK_n^a(I,k)}{\sum_m b_mK_m^a(I,k)}.
+\]
+Zero evidence signals an unsupported observation. With hidden pose,
+integrate the joint posterior before normalizing. Let $I'$ depend only
+on public evidence. The same policy at identical histories in every
+mode gives
+\begin{align}
+ C^\pi_{m,r}(I)
+ &=\sum_a\pi(a\mid I)\left[c_m^a(I)+
+   \sum_k K_m^a(I,k)U^\pi_{m,r}(I,a,k)\right],\label{eq:recur}\\
+ U^\pi_{m,r}(I,a,k)
+ &=\begin{cases}
+ 1 & \text{drop, timeout or overrun},\\
+ 0 & \text{on-time delivery},\\
+ C^\pi_{m,r-d}(I') & \text{continuation}.
+ \end{cases}\nonumber
+\end{align}
+The first two lemmas implement the deterministic substeps. The last
+partitions outcomes by first event. Conditional expectation on that
+partition and induction on $r$ prove~\eqref{eq:recur}. Bayes' rule
+updates only the controller's public belief. For a design prior, mix
+the physical kernels using that belief before applying~\eqref{eq:bell}.
+Freeze the resulting controller, evaluate its physical cost vector
+without a training bonus and take the root supremum in~\eqref{eq:dro}.
+Minimizing these scalar risks over the library proves the last claim.
+\end{proof}
+
+For two modes the feasible priors form an interval and either endpoint
+maximizes the linear cost vector, depending on its slope. Choosing a
+different controller after learning the true mode or maximizing again at
+every fork would break the proof. The measured teacher uses 14 templates
+from seven priors crossed with probe choice and hard action minimization.
+It leaves unrestricted minimax policies, including mixtures of templates,
+outside the search.
+
+\paragraph{Error under compression.}
+Suppose a fixed policy has at most $H$ decisions left, continuation cost
+in $[0,B]$, and uniform running-cost and stopped-law errors at most
+$\epsilon_c,\epsilon_K$ per decision, the latter in total variation (TV)
+including the updated belief. Conditioning one step at a time gives
+error at most $H(\epsilon_c+B\epsilon_K)$. A supremum or a minimum
+preserves a uniform bound. Choosing a policy by estimated risk can lose
+twice the bound by comparing the estimate at the chosen policy and at
+the optimum. An empirical mean TV supplies no uniform guarantee.
+
+\subsection{A finite anchor shared by six interventions}
+Let $g\in\{-1,1\}$ be the lane determined by the orientation of the
+pair. Write $d$ for material sign, $m$ for current sign and $(h,p_c)$
+for the Hall direction and pressure. The whitened brake and slide obey
+\[
+ A_d=\begin{pmatrix}1/2&d/4\\d/4&1/2\end{pmatrix},\quad
+ r=(2h,2p_c)^\top,\quad Y=(A_dr)_1-m/2=h+(dp_c-m)/2.
+\]
+The eigenvalues $1/4,3/4$ make $A_d$ the proximal map of the quadratic
+with Hessian $A_d^{-1}-I$. The disc radius .04 and slot half-width
+.29 require $|Y-g|<1/4$. Since $(dp_c-m)/2$ is zero or a signed unit,
+the unique passing pair is $(g,dm)$. An incorrect word cannot be
+compensated by pressure.
+
+The cue is correct with probability $63/64$ and costs $1/16$. The
+default nominal miss cost is $1/16$, versus $5/64$ for probing.
+Under a fair current the default costs $1/2$. These cue parameters
+differ from the WC5 fixture. At the subsequent fork, the two schedules
+share the marginal clock and face distributions in WC4. The risky
+schedule loses with probability $1/2$, the safe one with probability
+zero. For a safe fee of .08, action expectation prefers the safe route.
+The tilted loss $-.05\log((1+\exp(-20))/2)=.03465736$ reverses that
+decision when the cheap route is risky.
+
+\begin{table}[htbp]
+\centering\small
+\caption{One common anchor. Each row changes a specified hard decision
+while preserving the other rules. The last column gives exact delivery
+probability under the fair shift. Full achieves $63/64$.}
+\label{tab:anchor}
+\begin{tabular}{@{}lL{.34\linewidth}L{.37\linewidth}r@{}}
+\toprule
+ & Lost distinction & Restricted rule & SR\\
+\midrule
+$M$ & Opposite pairs, same center & Pick the positive lane & $63/128$\\
+$C$ & Opposite brake couplings & Assume positive material & $1/2$\\
+$H$ & Word and inverse through level two & Take the first listed word & $63/128$\\
+$R$ & Persistent current after the cue & Default to positive current & $1/2$\\
+$E$ & Swapped joint time and face & Factorize, then take cheap fork & $189/256$\\
+$A$ & Physical and tilted fork prices & Tilt, then take cheap fork & $189/256$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Enumerate lane, material, current, wiring, fork draw, Hall listing order
+and 64 equally likely noise indices. These $2^6\cdot64=4{,}096$ rows
+give Table~\ref{tab:anchor}. Full succeeds whenever its cue is right.
+Guessing the lane or word removes half those successes. Defaulting the
+material or current makes pressure correct half the time. The cheap
+fork is risky on half the wirings and loses on half the risky draws,
+leaving $(63/64)(3/4)=189/256$. This verifies the restricted rules.
+A fitted replacement can exploit other features, which is why we next
+retrain the alternative interfaces. \audit{C19}
+
+\subsection{The 28-arm comparison}
+We share the pretrained representation within seed and compare Full,
+six single replacements, all fifteen pairs and six additional controls.
+The latter are AllSham, FullMap, PersistentNominal, ShuffledIntervention,
+CEM and UnrestrictedSeq. The first sequence screen was under budget by 34\% in parameter count.
+The main comparison uses 644,323 sequence parameters against 631,446
+adapter parameters, a ratio of 1.020.
+
+\paragraph{What was fit.}
+For two renderings $o,o'$ with independently resampled nuisance,
+the common trunk predicts target tokens at a designated destination
+$d$ from source tokens at $s$ and action $a$. The prediction term is
+\[
+ \E_{s,d,a}\left\|g_\theta(f_\theta(o_s),a)
+       -\operatorname{stopgrad} f_{\bar\theta}(o'_d)\right\|^2 .
+\]
+The target follows an exponential moving average. Pooled consistency
+and a variance penalty accompany prediction. The run uses 2,048
+training families, 512 pretraining steps and 2,048 adapter or sequence
+steps. After freezing the trunk, structured heads receive training
+targets for the unordered pair, orientation, contact matrix, signed
+word and inverse, cue, exit law and route. The sequence challenger
+predicts action and root values directly. Matching parameter counts
+does not equate these supervision signals.
+
+\paragraph{What removal changes.}
+The replacements use centroid features, a shared brake, an
+inverse-symmetric third level, a mode redraw, factorized exit marks and
+the linear outcome tilt. In particular, the fitted $C$ head predicts a
+scene-dependent matrix with a penalty on its skew component. The
+replacement shares a symmetric matrix with nonnegative off-diagonal
+entry across scenes. This contrast tests access to signed, contextual
+coupling. It cannot isolate the value of the full cycle constraint of
+WC1. The $R$ replacement suppresses cue updating and substitutes a
+nominal mixture in the root comparison, so it also bundles two changes.
+The arm labeled CEM estimates anchor option costs by sampling four
+model outcomes per option. Its margin pertains to that implementation.
+
+The evaluation crosses 32 held-out families with both modes and 256
+tape strata. The primary analysis uses 128 tapes per family, evenly
+split between modes. All-tape summaries govern the separate control
+gates. Independent FP64 replay checked 458,752 traces per seed, 917,504
+in total. There were zero cost, event or success disagreements and zero
+false physical successes. Root and first-action leakage were zero.
+Across 8,512 KL comparisons the maximum error was $1.19\times10^{-7}$.
+The measured mean TV and upper 95\% bound were .0136 and .0195 for seed
+11, .0315 and .0524 for seed 29. The latter exceeds both proposed
+compression tolerances (.02 and .05). Physical replay validates the
+reported outcomes while leaving exact state sufficiency unestablished.
+\audit{C20}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Primary robust costs, 128 tapes per family. Lower is better.
+All single and paired replacements are included. The all-tape value
+.2114 is reserved for the control gates below.}
+\label{tab:matrix}
+\begin{tabular}{@{}lrr@{\hskip 2em}lrr@{}}
+\toprule
+Arm & Seed 11 & Seed 29 & Arm & Seed 11 & Seed 29\\
+\midrule
+Full & .2243 & .2243 & $-CA$ & .9521 & .9521\\
+$-M$ & .4788 & .6061 & $-HR$ & .9843 & 1.0000\\
+$-C$ & .9583 & .9583 & $-HE$ & .9770 & .9770\\
+$-H$ & .9843 & .9843 & $-HA$ & .9804 & .9804\\
+$-R$ & .5543 & .5543 & $-RE$ & .6187 & .6187\\
+$-E$ & .3576 & .3576 & $-RA$ & .5961 & .5961\\
+$-A$ & .3134 & .3134 & $-EA$ & .3576 & .3576\\
+$-MC$ & .9539 & .9856 & AllSham & 1.0034 & 1.0022\\
+$-MH$ & 1.0322 & 1.0324 & FullMap & .2243 & .2243\\
+$-MR$ & .6607 & .7536 & PersistentNominal & .5543 & .5543\\
+$-ME$ & .6055 & .7336 & ShuffledIntervention & .5543 & .5543\\
+$-MA$ & .5360 & .6428 & CEM & .2658 & .2661\\
+$-CH$ & .9909 & .9899 & UnrestrictedSeq & .9886 & 1.0168\\
+$-CR$ & .9583 & .9583 & $-CE$ & .9583 & .9583\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Necessity and interactions.}
+Write $U$ for negative robust cost. Define
+\[
+ D_i=U_F-U_{-i},\qquad I_{ij}=U_F-U_{-i}-U_{-j}+U_{-ij}.
+\]
+Removing a component must increase cost by at least .03 on
+average. On each seed, Full must win at least 24/32 families, pass the
+Holm test and improve the targeted diagnostic relative to the replacement. The diagnostic threshold is a relative 10\%
+or an absolute .01 when the reference error is zero. A same-world
+claim additionally needs at least five qualifying components with
+positive effects on at least 16 common families on both seeds.
+
+Table~\ref{tab:matrix} reports the primary costs.
+Full beat AllSham and UnrestrictedSeq in 32/32 families per seed
+(two-sided $p=4.656612873077393\times10^{-10}$ for each contrast).
+Only $C,H,R$ qualified. Their mean effects were .734, .760 and .330,
+with 32, 32 and 29 wins, respectively. $M$ had sizable effects of
+.255 and .382 but only 13 and 17 wins. $E$ and $A$ had 11 and seven
+wins and failed Holm. Even allowing the qualifying subset to vary by
+family, only seven families exhibited five positive effects on both
+seeds. No family showed all six on both. FullMap tied Full.
+\audit{C21--C22}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{../assets/fig4_composite_interactions.pdf}
+\caption{Composition and distillation. Removal contrasts use a shared
+carrier. Positive interaction means that retaining one component has
+greater utility with the other present. Command agreement is the
+limiting student result despite much higher probe agreement.}
+\label{fig:joint}
+\end{figure}
+
+The largest interaction was $C\times H$, with estimates .727
+(95\% CI $[.649,.802]$) and .729 ($[.649,.805]$). The brake acts on
+the signed word, so deleting either can destroy the same completed
+trip. The double removal then has little additional room to hurt.
+This saturation is one reason to avoid interpreting the contrast as
+a portable physical constant. $MC,MR,CH,CR,HR$ passed the secondary
+decision rule on both seeds. Of the three designated high-interest
+pairs $MC,HE,RA$, only $MC$ passed. Most arms have identical discrete
+behavior across seeds, which limits the evidence from replication.
+\audit{C23}
+
+\paragraph{Control and evaluation gates.}
+On the complete tape grid, Full had robust cost .2114, nominal SR
+92.4\% and shifted SR 83.1\%. Nominal irreversible loss was 7.6\%.
+Shifted loss reached 16.9\%, above the 10\% limit. CEM scored .2540
+and .2537. The reported margins .043 and .042 both miss .05. A
+directional win therefore coexists with a failed effect-size gate.
+\audit{C24}
+
+For multiple contrasts the WC2 prefix rule replaces $m(u)$ by
+$\sum_j w_j\E[D_j^2\mid u]$. A four-arm contrast can have squared
+magnitude above one. It cannot be treated as a disagreement probability.
+The two seeds yielded three and four close contrasts. The adaptive
+proposal reduced variance slightly on the first seed and increased it on
+the second. Both missed the $2\times$ variance gate against uniform
+sampling and the $1.25\times$ all-in efficiency gate against failure
+targeting. Both passed the bias check. We retain the uniform common-tape
+analysis. The exact ratios appear in \audit{C25}.
+
+\paragraph{An invalid effective sample size diagnostic.}
+With weights $w=p/q$, the population effective sample size fraction is
+$(\E_q w)^2/\E_q w^2=1/\sum_u p(u)^2/q(u)$. The historical analysis
+divided this fraction again by the 256 strata. Even $q=p$ therefore
+scored .00390625, whereas equal weights must give one. We retain the
+recorded failure of the .15 gate for provenance and exclude it from
+the scientific interpretation. The realized fraction passed. The
+independent variance and cost misses still reject the efficiency claim.
+
+\subsection{A fast student that never delivers}
+A batch-one student with 466,913 parameters learned from the frozen
+seed-11 teacher for 1,024 steps. A recurrent state feeds a binary probe
+and a flat eight-command distribution. The training recipe included
+policy KL, auxiliary supervision and teacher relabeling on student
+histories. It did not preserve the teacher's explicit decomposition of
+the action. The aggregate KL fell from 1.92 to about 1.05.
+
+Across 37,486 off-tie student-visited decisions, agreement was .556
+against a .97 requirement. Teacher-visited agreement was .466. Probe
+agreement was .906, command agreement .285. The student probed on every episode. Its apparent probe accuracy thus
+matches the teacher's probe rate of .906 without any conditional
+decision-making. Shifted SR fell from .831 to .000, robust cost rose from
+.2114 to 1.0006 and shifted irreversible loss reached 1.000.
+The student passed the zero-leak check and the 6 ms latency gate,
+with $B=1$ p99 of .27 ms on TPU and 2.37 and 3.17 ms on CPU. Deployment
+was blocked. We did not retune on this panel. \audit{C26}
+
+\section{Three-dimensional simulation, falsifications and hardware}\label{sec:robot}
+Figure~\ref{fig:cost} places the transfer results alongside their
+compute costs. We first examine two distinct robot studies, then return
+to controlled contact and detection problems to isolate the assumptions
+that failed in the coupled setting.
+
+\subsection{R5-1. A sealed LIBERO checkpoint comparison}
+The robotics evidence concerns simulation in MuJoCo \cite{mujoco} and
+the LIBERO task suite \cite{libero}. No physical robot trial is included.
+R5-1 compares two frozen checkpoints,
+\texttt{F100\_LONG1024} and \texttt{BASE\_PLATONIC}. The candidate continued training from a copy of the reference with
+the visual encoder and BN statistics frozen. The prediction and action
+heads remained trainable during adaptation. Evaluation used the same fresh
+initial states for the two frozen policies. This comparison predates the composite
+study and cannot identify any of its six mechanisms.
+
+The manifest has 40 tasks with 12 disjoint states apiece, giving 480
+pairs, 960 rollouts and 240 ABBA or BAAB blocks. The candidate solved
+303/480 (63.12\%) and the reference 223/480 (46.46\%). There were
+108 candidate-only and 28 reference-only successes. The net gain of
+80/480, or 16.67 pp, exceeds the 24-pair requirement. Of the blocks,
+80 were positive, 20 negative and 140 tied. The exact one-sided block
+sign-flip $p=1.113270\times10^{-10}$ and one-sided paired McNemar
+$p=1.392478\times10^{-12}$ both clear .001. The audit map reports
+both two-sided tails as well. The block bootstrap
+95\% interval is $[11.67,21.67]$ pp and the 99.9\% interval is
+$[8.54,25.00]$ pp. Both orderings favored the candidate. \audit{C27}
+
+\begin{table}[htbp]
+\centering\small
+\caption{R5-1 by suite. Each row contains 120 matched pairs. Subgroup
+tails are descriptive. The prespecified overall block test governs
+the \keep{} decision.}
+\label{tab:robot}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Suite & Reference solved & Candidate solved & Net pp & Block $p$\\
+\midrule
+Spatial & 42 & 85 & $+35.83$ & $5.8208\times10^{-11}$\\
+Object & 89 & 90 & $+0.83$ & $.50000$\\
+Goal & 80 & 93 & $+10.83$ & $2.6230\times10^{-2}$\\
+\texttt{libero\_10} & 12 & 35 & $+19.17$ & $9.4414\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:robot}, the object suite contributed only one net success. Outside the spatial
+suite, the gain remained 37/360 or 10.28 pp (block
+$p=2.4453\times10^{-4}$). The batch audit measured exactly $0.0$
+maximum leakage and forbidden Jacobian norm, with 34/34 BN buffers
+unchanged. The deliberately leaking BN control measured
+1.01660472917165. Forward parity between L4 and A100 was exact on the
+test fixture. A short rollout panel still differed for the reference
+(5/12 versus 7/12). Forward equality has a narrower scope than trajectory
+reproducibility. \audit{C28,C30}
+
+\paragraph{Wall 1. Inconclusive.}
+A proposed cached-feature test needed training-only representations
+aligned with ordered predicates and recovery labels. No eligible task
+was found. We excluded sealed evaluation traces and raw demonstrations
+from that probe. Training for the probe cost \$0, with \$0.022442 separately
+attributed to checking the inventory. The long-horizon representation
+question remains open. \audit{C29}
+
+\subsection{W4B. Coupled contact and failed bimanual recovery}
+\paragraph{The port test comes first.}
+In MuJoCo 3.1.6 we tested the first left-finger contact across 64 lift
+poses and 1,024 response forks. Position, control, integration state,
+frame, initial normal velocity and penetration were matched. The local
+free fork removed friction including torsion at that contact while
+retaining its normal row and the other contacts. The coupled normal force
+could vary with the tangent probe. After effective-mass whitening,
+Karp and Bellman--Ford found 0/64 poses below $10^{-3}$. The mean
+normalized cycle statistic was .0167416, ranging from .0148381 to
+.0218456. We omitted WC1 from every subsequent arm. This rejects the
+single-port interpretation under that intervention. A joint contact
+law in a larger state remains possible. \audit{C31}
+
+\paragraph{The development decision.}
+The frozen controller executes four-step chunks. Trained adapters apply
+bounded residuals to donor channels only. FULL adds a target-conditioned
+moment branch and risk model, DATA controls for extra training and SHAM
+for the informative representation. The handoff score requires an object
+on the pad, donor away and an open receiver command. We record a grasp
+proxy and contact streak separately. Chatter counts command reversals
+within five ticks.
+
+\begin{table}[htbp]
+\centering\small
+\caption{W4B development. Entries are native successes over shared keys.
+Chatter is the mean number of reversals in the locked condition.
+No sealed panel followed this screen.}
+\label{tab:w4b}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Locked /32 & Clean /16 & Clutter /16 & Free /16 & Chatter\\
+\midrule
+RAW & 2 & 5 & 4 & 3 & 1.3750\\
+DATA & 0 & 0 & 1 & 1 & 5.6875\\
+SHAM & 0 & 4 & 0 & 1 & 5.6563\\
+FULL & 0 & 1 & 2 & 0 & 5.0625\\
+Without moments & 0 & 0 & 1 & 0 & 6.4375\\
+No alarm & 0 & 1 & 2 & 0 & 5.0625\\
+Without exit clock & 0 & 3 & 3 & 0 & 6.6563\\
+Innovation only & 0 & 1 & 2 & 0 & 5.0625\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the locked keys in Table~\ref{tab:w4b}, FULL lost twice to RAW and tied 30 times. Both optimizer
+halves scored 0/16 versus 1/16. FULL chatter reached 10.6875 in clutter,
+while DATA already showed high chatter in the locked condition. The
+evidence implicates a failure shared by trained controllers. It cannot
+isolate covariate shift, the moment branch or a particular optimization
+choice as its cause. One device rank per arm confounds rank with
+treatment, and DATA was outside the training-time matching tolerance.
+The independent reader checked all 640 command hashes and logged
+outcomes. Telemetry lacked the wrist coordinates needed to reconstruct
+every proximity threshold. None of the 37 native successes passed the
+stricter rule requiring no bilateral support throughout the following
+five ticks. We retain the native table and the stricter failure together.
+\audit{C32}
+
+\paragraph{A silent alarm.}
+Calibration allowed the reset tick, where innovation was zero. Execution
+required a previous observation. The fitted score peaked at reset in
+80/80 FULL development episodes. The highest eligible scores remained
+below threshold. Detection was 0/32 locked and 0/16 free, with zero
+false alarms on 32 clean and clutter episodes. A silent rule supplies
+no evidence of a useful tradeoff. This eligibility mismatch prevents
+a clean WC4 mechanism conclusion. The controller still receives
+\killg{} at development. \audit{C33}
+
+All 16 GPU arm--seed checks had exactly $0.0$ same-shape difference,
+forbidden Jacobian and reset difference. All 34 running BN statistics
+and 17 counters stayed fixed. After 200 warmups, three runs of 1,000
+calls per path included transfers, policy execution, state cloning,
+host action and synchronization, excluding rendering. The slowest
+NVIDIA L4 p99 was 2.564 ms under forced triggering. No natural FULL
+trigger was observed. The lane estimate was \$2.967638 with no sealed
+evaluation spend. \audit{C34}
+
+\subsection{WC8. A passive port reveals the missing coupling}
+For frictionless contacts let $W=JM^{-1}J^\top+R$ be the Delassus
+matrix with known diagonal regularization. With applied load $b$ the
+impulse $\ell$ solves the linear complementarity problem (LCP)
+$0\le\ell\perp W\ell-b\ge0$. Consider
+\[
+ W_s=\begin{pmatrix}1&s/2\\s/2&1\end{pmatrix},\quad
+ b=(1,1/4)^\top,\quad s=\pm1 .
+\]
+The diagonal entries coincide. Substitution gives $\ell_+=(1,0)^\top$
+and $\ell_-=(3/2,1)^\top$. Positive definiteness ensures uniqueness.
+The signed idle-port response $(W_se_1)_2=s/2$ separates them.
+In the normalized class $W=I+D$, $\|D\|_\infty\le1/2$, the synchronous
+map $\ell\mapsto[b-D\ell]_+$ contracts in the infinity norm since
+positive-part projection is nonexpansive. A solver can thus be
+numerically reliable while the learned matrix is wrong.
+
+All 32 families passed admission. The independent FP64 check found
+maximum relative error $6.72\times10^{-8}$ for the proposed seed-11
+solver and detected all sealed normal flips. Against the fitted linear
+active-set challenger, impulse RMSE reductions of .2442 and .2439 fell
+short of .25. Docking gains of .0825 and .0752 against the strongest
+respective challengers had 95\% bootstrap intervals $[.0674,.0979]$
+and $[.0623,.0886]$. Seed 29 missed .08 despite at least 31 family
+wins against each control. The .9681 active-set score exceeded .90,
+but even a constant output reached .9428 with docking SR .0107.
+The ratio of direct to proposed training time was .8929, outside the
+matching band. The result is \killg{}. \audit{C35}
+
+\subsection{WC7. A coupling-change alarm based on e-values}
+Let $A_t,B_t$ be independent fair signs under a null, and let a shock
+impose $B_t=sA_t$ for a single fair polarity $s$. Each channel retains
+its path law and a single joint frame retains its marginal distribution.
+Repeated products $Z_t=A_tB_t$ expose the dependence. Under a specified
+nominal policy assume $|Z_t|\le1$ and
+$|\E_0[Z_t\mid\mathcal F_{t-1}]|\le\delta_t$. For predictable
+$0\le\lambda_t\le .95$, define
+\[
+ M_{s,t}=\prod_{i\le t}\frac{1+s\lambda_iZ_i}{1+\lambda_i\delta_i},
+ \qquad E_t=(M_{+,t}+M_{-,t})/2.
+\]
+Each multiplier has conditional mean at most one. Both processes and
+their fixed mixture are nonnegative supermartingales starting at one.
+Stopping at the first crossing gives
+$\Pr_0(\sup_t E_t\ge1/\alpha)\le\alpha$ \cite{howard}. A fixed weighted
+mixture of start times preserves the argument.
+
+With $\lambda=3/4$ and $\delta=0$, either constant product-sign path
+reaches $E_8=2{,}882{,}401/65{,}536$ at tick eight. Exactly two of
+256 null paths cross 32 by that tick, giving $1/128$. For a learned
+innovation with only the bound $\delta=1$, each multiplier is at most
+one. A certified monitor then has no power at this threshold.
+
+\paragraph{Mechanism evidence only.}
+Planning lookup solved 34/200 in one family, above the limit of 30.
+The family was retained. Benchmark admission failed even though the
+pooled screen passed. On the labeled mechanism experiment, delivery
+gains against the unrestricted temporal convolution were .6013 and
+.6099, with 32/32 wins each (one-sided $p=2.33\times10^{-10}$).
+Independent FP64 replay agreed on all 512 checked crossings per seed.
+The empirical alarm's upper 95\% null false-alarm bounds were .0119
+and .0124. Detection within 16 ticks of first visibility was .6125
+and .6143, below .80. The privileged innovation reference reached
+.7598, and the certified $\delta=1$ monitor reached zero. Spearman
+correlations .2398 and .2282 missed .25. Neither the large delivery gain
+nor the empirical null rate supplies the missing conditional bound.
+The result remains \killg{}. \audit{C36a--C36b}
+
+\subsection{When throughput buys useful work}\label{sec:cost}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{../assets/fig5_falsifications_economics.pdf}
+\caption{Transfer and economics. Coupled-port diagnostics precede
+adapter training. Rates depend on region, precision, batch size and
+which costs enter the denominator. A padded operation can increase the
+reported arithmetic rate without improving the measured output.}
+\label{fig:cost}
+\end{figure}
+
+\paragraph{Repricing the ledger.}
+The early logs valued some EU-West4 work at US-like rates. Applying
+the recorded regional SKUs raises the Waves 1--3 subtotal from
+\$10.7707 to \$21.6477. Table~\ref{tab:cost} preserves the quoted
+precision. The Wave 4 synthesis reports \$7.43--\$7.66 and a combined
+\$29.10--\$29.33, with \$37.67 in conservative accrual. These are
+elapsed-time estimates. The reported subtotals do not reconcile
+exactly to the combined range, so we quote the synthesis separately.
+The earlier R5-1 comparison is outside the itemized total. CPU
+subscription costs and a final provider invoice are unavailable.
+\audit{C37}
+
+\begin{table}[htbp]
+\centering\small
+\caption{USD by study group. Early rows compare original logging and
+regional repricing. Later rows report elapsed-price estimates. A dash
+means there is no separate early-rate comparator.}
+\label{tab:cost}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Group & Hardware & Early log & Regional estimate\\
+\midrule
+FES-JEPA & A100-40GB & .7336 & .7336\\
+Experiments 1--2 & v6e-4, v6e-1 & 5.1220 & 10.5459\\
+Experiments 3--4 & v6e-4 & .7456 & 2.4067\\
+WC1--WC2 & v6e-4, v6e-1 & 1.7044 & 5.4964\\
+WC3--WC5 & v6e-4, v6e-1 & 2.4651 & 2.4651\\
+\midrule
+W4A & v6e-4 & --- & 1.2079--1.4396\\
+W4B & Eight L4s & --- & 2.967638\\
+WC6 & v6e-4 & --- & 1.086713\\
+WC8 & v6e-4 & --- & .5223\\
+WC7 & v6e-4 & --- & 1.6370\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Dense batches.}
+Experiment 1 achieved 204.75 million environment steps per second.
+Using the measured EU region, the corrected warm yield was
+$57.56\times$ an ideal eightfold extrapolation from a single CPU core.
+US-South pricing would imply about $223\times$ at the same throughput.
+The latter is a price scenario. Experiment 3 took 3.764 ms for 8,192
+scene--goal solves at 146.06 TFLOP/s. The larger saturated run reached
+183.87 TFLOP/s at 11.960 ms. The warm EU estimate was
+$\$9.10\times10^{-7}$ per thousand solves for the former batch.
+Batch latency does not measure one online decision. \audit{C3,C38}
+
+\paragraph{Padding and dispatch.}
+WC6 computed identical cubics with ten columns and with 256. At matched
+high precision, the respective latencies were .109 and .117 ms and
+useful throughput was 1.5394 and 1.4292 TFLOP/s per chip. The larger
+kernel reported 36.587 TFLOP/s per chip counting all padded work. At default
+precision the padded time was .108 ms. The reason to remove the padding
+is $25.6\times$ as much arithmetic for the same output, with little
+wall-time difference at this size. \audit{C39}
+
+For WC8 at native sizes $8,32,64,128$, all-in accepted solves per dollar
+on TPU divided by unpadded CPU were .0230, .0148, .0352 and .1077.
+All missed the $1.25\times$ gate. The narrower end-to-end ratios were
+2.58, 1.96, 4.60 and 11.90. For WC7 the TPU lost to both CPU implementations on episodes per
+dollar for a single launch. The scalar monitor took 8.53 ms per episode
+and the vector scan took 1.06 ms. Amortizing over 64
+launches reversed the result to $1.73\times$ the vector scan, outside
+the single-launch decision. Both pilots used a CPU planning rate of
+\$0.388472 per hour. The accelerator rates came from live SKUs, while
+the CPU rate was a proxy. \audit{C40--C41}
+
+\section{Discussion, limitations and open problems}\label{sec:discussion}
+\paragraph{The observation boundary.}
+A useful counterexample specifies exactly what survives preprocessing.
+The centroid collision disappears when the full map is available.
+The axial ghost survives access to all three images but can disappear
+under perspective. The Hall collision survives level two but disappears
+once the order-sensitive integral is retained. Each result suggests a
+different intervention. Before widening a predictor, check whether its
+inputs distinguish the actions the evaluator requires.
+
+\paragraph{The control boundary.}
+Three changes of measure occur here. Action regularization changes a
+controller, disagreement sampling changes an estimator with likelihood
+correction, and robust optimization changes the prior on a persistent
+mode. The order is consequential. Tilting a physical outcome rewards
+luck, resampling a world after the cue destroys the cue's information,
+and optimizing over noisy importance-weighted estimates can introduce
+selection bias. Evaluating a frozen policy with common physical tapes
+keeps these questions separate.
+
+\paragraph{The composition boundary.}
+Theorem~\ref{thm:compose} requires each successive operator to consume
+the recovered quantity in the right coordinates, at the right time and
+with the correct conditioning. Even then, replacing a component may
+hurt only some families. A useful follow-up would randomize which
+component is essential while holding the public cue distribution fixed,
+compare a policy library with a shared-decision small-tree optimum,
+and repeat the TV test on fresh histories. A student could separately
+predict word, pressure and schedule and train against the cost of the
+executed combination. That alternative remains untested.
+
+\paragraph{The transfer boundary.}
+The controlled fixtures use additive images, known frames, restricted
+contact laws and explicit action sets. A coupled solver changes normal
+force across probes, and a calibrated alarm can remain silent if reset
+is treated differently at inference. Future work should match eligible
+ticks throughout, test simultaneous ports, and compare full-chunk
+recovery with residual cloning on a fresh robot panel. A new sealed
+evaluation would be needed after any such repair. The present simulations
+support no claim of physical deployment or general robotic safety.
+
+\paragraph{Evidence and reproducibility.}
+The companion repository contains reference operators, executable finite
+examples, scrubbed receipts and figure and audit scripts. It supports
+checking the retained results and reconstructing the figures. It does
+not contain the full accelerator training campaigns, every simulator trace
+or the original robot checkpoints. Some historical stress results and
+pricing adjustments survive as summaries only. The evidence map records
+the applicable sample unit, test and limitation. Repeating an arithmetic
+check on a summary is weaker than repeating the experiment.
+
+\paragraph{AI assistance and responsibility.}
+Kevin Rajan (Zer0) directed the work and is responsible for the manuscript.
+Frontier coding and reasoning agents assisted with experimental design,
+implementation, verification and drafting under human oversight. The
+mathematical arguments are given above. Independent exact-rational and
+CPU FP64 checks cover the stated constructions and numerical comparisons.
+Empirical claims are tied to the corresponding sealed receipts or
+explicitly labeled development and summary evidence. Verification scope
+varies by study.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

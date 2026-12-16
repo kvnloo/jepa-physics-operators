@@ -1,0 +1,127 @@
+{
+ "schema": "jepa-ops-ledger/v1",
+ "currency": "USD",
+ "note": "Elapsed-time accelerator estimates. Early rows compare the originally logged rate with live regional SKU repricing; Wave 4 rows are elapsed-price estimates only. CPU subscription costs and a final provider invoice are not included. R5-1 is outside the itemized total.",
+ "regional_rates_tpu_v6e4_usd_per_hr": {
+  "EU-West4": 7.128,
+  "US-South": 1.839,
+  "US-East": 2.417
+ },
+ "groups": [
+  {
+   "group": "FES-JEPA",
+   "hardware": "A100-40GB",
+   "early_log": 0.7336,
+   "regional_estimate": [
+    0.7336,
+    0.7336
+   ],
+   "cap": 2.0
+  },
+  {
+   "group": "Experiments 1-2",
+   "hardware": "TPU v6e-4, TPU v6e-1",
+   "early_log": 5.122,
+   "regional_estimate": [
+    10.5459,
+    10.5459
+   ],
+   "cap": 15.52
+  },
+  {
+   "group": "Experiments 3-4",
+   "hardware": "TPU v6e-4",
+   "early_log": 0.7456,
+   "regional_estimate": [
+    2.4067,
+    2.4067
+   ],
+   "cap": 13.58
+  },
+  {
+   "group": "WC1-WC2",
+   "hardware": "TPU v6e-4, TPU v6e-1",
+   "early_log": 1.7044,
+   "regional_estimate": [
+    5.4964,
+    5.4964
+   ],
+   "cap": 5.7
+  },
+  {
+   "group": "WC3-WC5",
+   "hardware": "TPU v6e-4, TPU v6e-1",
+   "early_log": 2.4651,
+   "regional_estimate": [
+    2.4651,
+    2.4651
+   ],
+   "cap": 9.9
+  },
+  {
+   "group": "W4A",
+   "hardware": "TPU v6e-4",
+   "early_log": null,
+   "regional_estimate": [
+    1.2079,
+    1.4396
+   ],
+   "cap": null
+  },
+  {
+   "group": "W4B",
+   "hardware": "8x L4",
+   "early_log": null,
+   "regional_estimate": [
+    2.967638,
+    2.967638
+   ],
+   "cap": null
+  },
+  {
+   "group": "WC6",
+   "hardware": "TPU v6e-4",
+   "early_log": null,
+   "regional_estimate": [
+    1.086713,
+    1.086713
+   ],
+   "cap": null
+  },
+  {
+   "group": "WC7",
+   "hardware": "TPU v6e-4",
+   "early_log": null,
+   "regional_estimate": [
+    1.637,
+    1.637
+   ],
+   "cap": null
+  },
+  {
+   "group": "WC8",
+   "hardware": "TPU v6e-4",
+   "early_log": null,
+   "regional_estimate": [
+    0.5223,
+    0.5223
+   ],
+   "cap": null
+  }
+ ],
+ "reported_totals": {
+  "waves_1_3_early_log": 10.7707,
+  "waves_1_3_regional": 21.6477,
+  "wave_4_synthesis": [
+   7.43,
+   7.66
+  ],
+  "combined_synthesis": [
+   29.1,
+   29.33
+  ],
+  "conservative_accrual": 37.67,
+  "budget_cap": 42.0,
+  "reconciliation_note": "The itemized rows do not reconcile exactly to the synthesis range; the synthesis is quoted separately."
+ }
+}

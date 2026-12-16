@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these operators or research results."
+title: "Mathematical Operators for JEPA World Models: Exact Counterexamples, Compositional Limits, and Hardware Boundaries"
+type: software
+version: "0.1.0"
+license: MIT
+authors:
+  - family-names: Rajan
+    given-names: Kevin
+    affiliation: Zer0
+keywords:
+  - world models
+  - joint-embedding predictive architectures
+  - stochastic control
+  - robot simulation
+  - reproducibility
+preferred-citation:
+  type: unpublished
+  title: "Mathematical Operators for JEPA World Models: Exact Counterexamples, Compositional Limits, and Hardware Boundaries"
+  authors:
+    - family-names: Rajan
+      given-names: Kevin
+      affiliation: Zer0
+  year: 2026
+  month: 12
+  notes: "Research preprint, Zer0, December 16, 2026."
